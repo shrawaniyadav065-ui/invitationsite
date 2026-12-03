@@ -1,0 +1,144 @@
+<div class="dark-invitations">
+
+
+    <div class="top-header">
+        <div>
+            <p class="breadcrumb">Admin / Invitations</p>
+            <h1>💌 Manage Invitations</h1>
+            <p class="sub">Review, approve & send beautiful invitations!</p>
+        </div>
+        <div class="header-actions">
+            <input [(ngModel)]="searchText" placeholder="🔍 Search title, customer...">
+            <button class="export-btn">⬇️ Export</button>
+        </div>
+    </div>
+
+
+    <div class="mini-stats">
+        <div><span>💌</span>
+            <div><b>{{ totalCount }}</b>
+                <p>Total Invitations</p>
+            </div>
+        </div>
+        <div><span>⏳</span>
+            <div><b>{{ pendingCount }}</b>
+                <p>Pending Review</p>
+            </div>
+        </div>
+        <div><span>✅</span>
+            <div><b>{{ sentCount }}</b>
+                <p>Sent Successfully</p>
+            </div>
+        </div>
+        <div><span>💰</span>
+            <div><b>₹{{ totalRevenue }}</b>
+                <p>Total Revenue</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="filter-row">
+        <button *ngFor="let f of filters" [class.active]="activeFilter===f" (click)="setFilter(f)">{{ f }}</button>
+        <span class="result">{{ filteredInvitations.length }} invitations</span>
+    </div>
+
+
+    <div class="invite-list">
+        <div class="invite-card" *ngFor="let i of filteredInvitations">
+
+
+            <div class="img-box" (click)="viewInvite(i)">
+                <img [src]="i.templateImg">
+                <span class="cat-badge">{{ i.category }}</span>
+                <span class="priority" [class.high]="i.priority==='High'">{{ i.priority }} Priority</span>
+            </div>
+
+
+            <div class="invite-info">
+                <div class="info-top">
+                    <b>{{ i.title }}</b>
+                    <span class="status" [class.pending]="i.status==='Pending'" [class.approved]="i.status==='Approved'"
+                        [class.sent]="i.status==='Sent'" [class.rejected]="i.status==='Rejected'">{{ i.status }}</span>
+                </div>
+                <p class="invite-id">{{ i.id }} • {{ i.created }}</p>
+
+                <div class="customer-row">
+                    <img [src]="i.customerImg">
+                    <span>{{ i.customer }}</span>
+                    <span class="dot">•</span>
+                    <span>📅 Event: {{ i.eventDate }}</span>
+                    <span class="dot">•</span>
+                    <span>💰 ₹{{ i.price }}</span>
+                </div>
+
+                <p class="message">💬 "{{ i.message }}"</p>
+
+
+                <div class="tracker">
+                    <div class="step" [class.done]="getStatusStep(i.status) >= 1"><span>1</span>
+                        <p>Pending</p>
+                    </div>
+                    <div class="line" [class.done]="getStatusStep(i.status) >= 2"></div>
+                    <div class="step" [class.done]="getStatusStep(i.status) >= 2"><span>2</span>
+                        <p>Approved</p>
+                    </div>
+                    <div class="line" [class.done]="getStatusStep(i.status) >= 3"></div>
+                    <div class="step" [class.done]="getStatusStep(i.status) >= 3"><span>3</span>
+                        <p>Sent</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="invite-actions">
+                <button class="view" (click)="viewInvite(i)">👁️ Preview</button>
+                <button class="approve" *ngIf="i.status==='Pending'" (click)="approveInvite(i)">✅ Approve</button>
+                <button class="send" *ngIf="i.status==='Approved'" (click)="sendInvite(i)">💌 Send Now</button>
+                <button class="reject" *ngIf="i.status==='Pending'" (click)="rejectInvite(i)">❌ Reject</button>
+                <button class="del" (click)="deleteInvite(i.id)">🗑️ Delete</button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="empty" *ngIf="filteredInvitations.length===0">
+        <span>😢</span>
+        <h3>No Invitations Found!</h3>
+        <p>Try another filter.</p>
+    </div>
+
+
+    <div class="modal-bg" *ngIf="selectedInvite">
+        <div class="modal">
+            <button class="close" (click)="closeInvite()">✕</button>
+            <img [src]="selectedInvite.templateImg" class="modal-img">
+            <div class="modal-head">
+                <div>
+                    <h2>{{ selectedInvite.title }}</h2>
+                    <p>{{ selectedInvite.id }} • {{ selectedInvite.category }}</p>
+                </div>
+                <span class="status" [class.pending]="selectedInvite.status==='Pending'"
+                    [class.approved]="selectedInvite.status==='Approved'" [class.sent]="selectedInvite.status==='Sent'"
+                    [class.rejected]="selectedInvite.status==='Rejected'">{{ selectedInvite.status }}</span>
+            </div>
+            <div class="modal-customer">
+                <img [src]="selectedInvite.customerImg">
+                <div><b>{{ selectedInvite.customer }}</b>
+                    <p>Event Date: {{ selectedInvite.eventDate }} • Price: ₹{{ selectedInvite.price }}</p>
+                </div>
+            </div>
+            <p class="modal-msg">💬 Customer Message: <b>"{{ selectedInvite.message }}"</b></p>
+            <div class="modal-btns">
+                <button class="approve" *ngIf="selectedInvite.status==='Pending'"
+                    (click)="approveInvite(selectedInvite); closeInvite()">✅ Approve</button>
+                <button class="send" *ngIf="selectedInvite.status==='Approved'"
+                    (click)="sendInvite(selectedInvite); closeInvite()">💌 Send</button>
+                <button class="reject" *ngIf="selectedInvite.status==='Pending'"
+                    (click)="rejectInvite(selectedInvite); closeInvite()">❌ Reject</button>
+            </div>
+        </div>
+    </div>
+
+</div>

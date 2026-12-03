@@ -1,0 +1,253 @@
+.details-page {
+    background: #fffaf5;
+    padding: 20px 8% 50px;
+}
+
+.back {
+    cursor: pointer;
+    color: #7a2e2e;
+    font-weight: bold;
+}
+
+.main-box {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 35px;
+    background: white;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.main-img {
+    position: relative;
+}
+
+.main-img img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #ff4d6d;
+    color: white;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.discount {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #ffcc00;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.thumbs {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.thumbs img {
+    width: 110px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    opacity: 0.6;
+    border: 2px solid transparent;
+}
+
+.thumbs img.active {
+    opacity: 1;
+    border-color: #7a2e2e;
+}
+
+.hint {
+    font-size: 12px;
+    color: #999;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.cat-label {
+    background: #ffe8e8;
+    color: #7a2e2e;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.right h1 {
+    font-size: 34px;
+    margin: 15px 0 5px;
+}
+
+.stars {
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.price-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.price-row s {
+    color: gray;
+    font-size: 18px;
+}
+
+.free-badge {
+    background: #e6ffe6;
+    color: green;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.desc {
+    color: #666;
+    line-height: 1.6;
+}
+
+.info-box {
+    background: #fffaf5;
+    border: 1px solid #f0dcd5;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.info-box p {
+    margin: 0;
+}
+
+.pills {
+    display: flex;
+    gap: 10px;
+    margin: 8px 0 15px;
+}
+
+.pills span {
+    border: 1px solid #ddd;
+    padding: 8px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.pills span.active {
+    background: #7a2e2e;
+    color: white;
+    border-color: #7a2e2e;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #c46a6a, #7a2e2e);
+    color: white;
+    border: none;
+    padding: 15px;
+    width: 100%;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-secondary {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 13px;
+    width: 100%;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.trust {
+    display: flex;
+    gap: 15px;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #555;
+    flex-wrap: wrap;
+}
+
+.sec-title {
+    margin: 40px 0 20px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.f-card {
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.f-icon {
+    font-size: 32px;
+}
+
+.related {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.r-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    padding-bottom: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.r-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.r-card h3,
+.r-card p {
+    padding: 0 15px;
+}
+
+.r-card button {
+    border: none;
+    background: none;
+    color: #7a2e2e;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@media (max-width: 800px) {
+    .main-box {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,63 @@
+<div class="designs-page">
+    <div class="top-head">
+        <div>
+            <h1>My Designs 💌</h1>
+            <p>{{ designs.length }} Designs • {{ filteredDesigns.length }} Showing</p>
+        </div>
+        <button class="create-btn">+ Create New Design</button>
+    </div>
+
+
+    <div class="filter-bar">
+        <input [(ngModel)]="searchText" placeholder="🔍 Search your designs...">
+        <div class="filter-btns">
+            <button [class.active]="filter === 'All'" (click)="filter = 'All'">All</button>
+            <button [class.active]="filter === 'Favourites'" (click)="filter = 'Favourites'">❤️ Favourites</button>
+            <button [class.active]="filter === 'Birthday'" (click)="filter = 'Birthday'">🎂 Birthday</button>
+            <button [class.active]="filter === 'Wedding'" (click)="filter = 'Wedding'">💍 Wedding</button>
+            <button [class.active]="filter === 'Festival'" (click)="filter = 'Festival'">🪔 Festival</button>
+        </div>
+    </div>
+
+
+    <div class="designs-grid">
+        <div class="design-card" *ngFor="let d of filteredDesigns">
+
+            <div class="photo-area" [style.background]="d.theme">
+                <img [src]="d.image" [alt]="d.title">
+                <span class="emoji-badge">{{ d.emoji }}</span>
+                <button class="fav-btn" (click)="toggleFavourite(d)">{{ d.isFavourite ? '❤️' : '🤍' }}</button>
+
+                <div class="hover-actions">
+                    <button (click)="onEdit(d)">✏️ Edit</button>
+                    <button (click)="onDownload(d)">⬇️ Download</button>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <b>{{ d.title }}</b>
+                <p>📅 {{ d.date }} &nbsp;•&nbsp; ❤️ {{ d.likes }} Likes</p>
+                <div class="card-actions">
+                    <button class="edit" (click)="onEdit(d)">✏️ Edit</button>
+                    <button class="download" (click)="onDownload(d)">⬇️</button>
+                    <button class="share" (click)="onShare(d)">🔗</button>
+                    <button class="copy" (click)="onDuplicate(d)">📋</button>
+                    <button class="delete" (click)="onDelete(d.id)">🗑️</button>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="create-card">
+            <div class="plus">+</div>
+            <h3>Create New Design</h3>
+            <p>Start from scratch or<br>use a template</p>
+            <button>Create Now →</button>
+        </div>
+    </div>
+
+    <div class="empty" *ngIf="filteredDesigns.length === 0">
+        <h3>No designs found 😔</h3>
+        <p>Try different search or create a new one!</p>
+    </div>
+</div>

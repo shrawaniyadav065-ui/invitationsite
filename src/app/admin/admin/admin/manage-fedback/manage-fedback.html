@@ -1,0 +1,164 @@
+<div class="dark-feedback">
+
+
+    <div class="top-header">
+        <div>
+            <p class="breadcrumb">Admin / Feedback</p>
+            <h1>💬 Manage Feedback</h1>
+            <p class="sub">See what your customers love & reply to them!</p>
+        </div>
+        <div class="header-actions">
+            <input [(ngModel)]="searchText" placeholder="🔍 Search user, design...">
+            <button class="export-btn">⬇️ Export</button>
+        </div>
+    </div>
+
+
+    <div class="top-grid">
+        <div class="mini-stats">
+            <div><span>💬</span>
+                <div><b>{{ totalCount }}</b>
+                    <p>Total Feedbacks</p>
+                </div>
+            </div>
+            <div><span>⭐</span>
+                <div><b>{{ avgRating }} / 5</b>
+                    <p>Average Rating</p>
+                </div>
+            </div>
+            <div><span>❤️</span>
+                <div><b>{{ fiveStarCount }}</b>
+                    <p>5 Star Reviews</p>
+                </div>
+            </div>
+            <div><span>⏳</span>
+                <div><b>{{ pendingReplyCount }}</b>
+                    <p>Waiting Reply</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="rating-card">
+            <h3>⭐ Rating Breakdown</h3>
+            <div class="rating-row" *ngFor="let s of [5,4,3,2,1]">
+                <span>{{ s }} ⭐</span>
+                <div class="rating-bar">
+                    <div class="rating-fill" [style.width.%]="getRatingPercent(s)"></div>
+                </div>
+                <span>{{ getRatingPercent(s).toFixed(0) }}%</span>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="filter-row">
+        <button *ngFor="let f of filters" [class.active]="activeFilter===f" (click)="setFilter(f)">{{ f }}</button>
+        <span class="result">{{ filteredFeedbacks.length }} feedbacks</span>
+    </div>
+
+
+    <div class="feedback-grid">
+        <div class="feedback-card" *ngFor="let f of filteredFeedbacks" [class.pinned]="f.isPinned">
+
+
+            <div class="card-top">
+                <div class="user-row" (click)="viewFeedback(f)">
+                    <img [src]="f.userImg">
+                    <div><b>{{ f.user }}</b>
+                        <p>{{ f.date }}</p>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <button class="pin-btn" [class.active]="f.isPinned" (click)="togglePin(f)" title="Pin">📌</button>
+                    <button class="del-btn" (click)="deleteFeedback(f.id)" title="Delete">🗑️</button>
+                </div>
+            </div>
+
+
+            <div class="design-row">
+                <img [src]="f.designImg"><span>{{ f.design }}</span>
+                <span class="sentiment" [class.positive]="f.sentiment==='Positive'"
+                    [class.negative]="f.sentiment==='Negative'" [class.neutral]="f.sentiment==='Neutral'">{{ f.sentiment
+                    }}</span>
+            </div>
+
+
+            <div class="stars">
+                <span *ngFor="let s of getStars(f.rating)">{{ s }}</span>
+                <b>{{ f.rating }}.0</b>
+                <span class="pinned-label" *ngIf="f.isPinned">📌 Pinned</span>
+            </div>
+
+
+            <p class="feedback-text">"{{ f.text }}"</p>
+
+
+            <div class="admin-reply" *ngIf="f.isReplied">
+                <div class="reply-head"><span>👑 Admin Reply</span><span class="replied-badge">Replied ✅</span></div>
+                <p>{{ f.reply }}</p>
+            </div>
+            <div class="no-reply" *ngIf="!f.isReplied">⏳ Waiting for your reply...</div>
+
+
+            <div class="actions">
+                <button class="like" (click)="likeFeedback(f)">❤️ {{ f.likes }}</button>
+                <button class="reply-btn" *ngIf="!f.isReplied" (click)="openReply(f)">💬 Reply</button>
+                <button class="reply-btn edit" *ngIf="f.isReplied" (click)="openReply(f)">✏️ Edit Reply</button>
+                <button class="view" (click)="viewFeedback(f)">👁️ View</button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="empty" *ngIf="filteredFeedbacks.length===0">
+        <span>😢</span>
+        <h3>No Feedback Found!</h3>
+        <p>Try another filter.</p>
+    </div>
+
+
+    <div class="modal-bg" *ngIf="replyingTo">
+        <div class="modal">
+            <button class="close" (click)="closeReply()">✕</button>
+            <div class="reply-user"><img [src]="replyingTo.userImg">
+                <div><b>Reply to {{ replyingTo.user }}</b>
+                    <p>{{ replyingTo.design }} • {{ replyingTo.rating }} ⭐</p>
+                </div>
+            </div>
+            <p class="original">Original: "{{ replyingTo.text }}"</p>
+            <label>Your Reply 💌</label>
+            <textarea [(ngModel)]="replyText" rows="4"
+                placeholder="Thank you so much! We are so happy you loved it..."></textarea>
+            <div class="quick-replies">
+                <button (click)="replyText='Thank you so much! Means a lot to us! ❤️'">❤️ Thank You</button>
+                <button (click)="replyText='Sorry for the issue! We will fix it soon. 🙏'">🙏 Sorry</button>
+                <button (click)="replyText='Thanks for your feedback! We will improve! ✨'">✨ Will Improve</button>
+            </div>
+            <button class="send-btn" (click)="sendReply()">Send Reply →</button>
+        </div>
+    </div>
+
+
+    <div class="modal-bg" *ngIf="selectedFeedback">
+        <div class="modal">
+            <button class="close" (click)="closeView()">✕</button>
+            <div class="reply-user"><img [src]="selectedFeedback.userImg">
+                <div><b>{{ selectedFeedback.user }}</b>
+                    <p>{{ selectedFeedback.date }}</p>
+                </div>
+            </div>
+            <div class="stars big"><span *ngFor="let s of getStars(selectedFeedback.rating)">{{ s }}</span></div>
+            <p class="feedback-text big-text">"{{ selectedFeedback.text }}"</p>
+            <div class="design-row"><img [src]="selectedFeedback.designImg"><span>{{ selectedFeedback.design }}</span>
+            </div>
+            <div class="admin-reply" *ngIf="selectedFeedback.isReplied">
+                <div class="reply-head"><span>👑 Admin Reply</span></div>
+                <p>{{ selectedFeedback.reply }}</p>
+            </div>
+            <button class="send-btn" *ngIf="!selectedFeedback.isReplied"
+                (click)="closeView(); openReply(selectedFeedback)">💬 Reply Now</button>
+        </div>
+    </div>
+
+</div>

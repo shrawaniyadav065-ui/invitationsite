@@ -1,0 +1,49 @@
+<div class="register-page">
+  <div class="register-box">
+    <div class="logo">💌 Invitation Maker</div>
+    <h2>Create Account</h2>
+    <p class="sub">Start creating your beautiful invitation</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+
+      <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" formControlName="name" placeholder="👤  Enter Your Full Name">
+      </div>
+
+      <div class="input-group">
+        <label>Email Address</label>
+        <input type="email" formControlName="email" placeholder="📧  Enter Your Email">
+      </div>
+
+      <div class="input-group">
+        <label>Enter Password</label>
+        <div class="password-wrapper">
+          <input [type]="showPassword ? 'text' : 'password'" formControlName="password"
+            placeholder="🔒  Enter Password">
+          <span class="eye-icon" (click)="togglePassword()">{{ showPassword ? '🙈' : '👁️' }}</span>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Confirm Password</label>
+        <div class="password-wrapper">
+          <input [type]="showConfirmPassword ? 'text' : 'password'" formControlName="confirmPassword"
+            placeholder="🔒  Confirm Password">
+          <span class="eye-icon" (click)="toggleConfirmPassword()">{{ showConfirmPassword ? '🙈' : '👁️' }}</span>
+        </div>
+      </div>
+
+      <label class="show-pass-check">
+        <input type="checkbox" (change)="toggleBothPasswords()"> Show Password
+      </label>
+
+      <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+      <button type="submit" class="btn-register">Create Account →</button>
+
+      <p class="bottom-text">Already have an account? <a routerLink="/login">Login Here</a></p>
+
+    </form>
+  </div>
+</div>

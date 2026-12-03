@@ -1,0 +1,53 @@
+<div class="admin-wrapper">
+
+    <div class="sidebar">
+        <a class="logo" routerLink="/admin/admin-dashboard">
+            <span class="logo-icon">✦</span>
+            <span class="logo-text">Invitation <b>Designer</b></span>
+        </a>
+        <p class="admin-tag">ADMIN PANEL</p>
+
+        <ul class="side-nav">
+            <li>
+                <a routerLink="/admin/admin-dashboard" routerLinkActive="active"
+                    [routerLinkActiveOptions]="{exact: true}">📊 Admin Dashboard</a>
+            </li>
+            <li>
+                <a routerLink="/admin/manage-templates" routerLinkActive="active">🎨 Manage Templates</a>
+            </li>
+            <li>
+                <a routerLink="/admin/manage-categories" routerLinkActive="active">📂 Manage Categories</a>
+            </li>
+            <li>
+                <a routerLink="/admin/manage-users" routerLinkActive="active">👥 Manage Users</a>
+            </li>
+            <li>
+                <a routerLink="/admin/manage-invitations" routerLinkActive="active">💌 Manage Invitations</a>
+            </li>
+            <li>
+                <a routerLink="/admin/manage-uploaded-designs" routerLinkActive="active">🖼️ Manage Uploaded Designs</a>
+            </li>
+            <li>
+                <a routerLink="/admin/manage-feedback" routerLinkActive="active">⭐ Manage Feedback</a>
+            </li>
+            <li>
+                <a routerLink="/admin/generate-reports" routerLinkActive="active">📄 Generate Reports</a>
+            </li>
+
+        </ul>
+
+        <button type="button" class="logout-btn" routerLink="/login">Logout →</button>
+    </div>
+
+
+    <div class="main-container">
+        <div class="top-bar">
+            <h3>Welcome to Admin Dashboard</h3>
+            <span class="admin-badge">👤 Admin</span>
+        </div>
+
+        <div class="content-box">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>

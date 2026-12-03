@@ -1,0 +1,379 @@
+.save-page {
+    background: #fff8f2;
+    min-height: 100vh;
+    padding: 25px 6% 50px;
+}
+
+.save-page h1 {
+    margin: 0;
+    color: #2b121a;
+    font-size: 28px;
+}
+
+.save-page p {
+    color: #888;
+    font-size: 13px;
+    margin: 5px 0 0;
+}
+
+.success-toast {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    background: #16a34a;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+.save-grid {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 22px;
+    margin-top: 20px;
+    align-items: start;
+}
+
+.save-form-card,
+.saved-list-card {
+    background: white;
+    padding: 25px;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.save-form-card h3 {
+    margin: 0 0 15px;
+    color: #2b121a;
+}
+
+.save-form-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #555;
+    margin: 14px 0 6px;
+}
+
+.save-form-card input,
+.save-form-card textarea,
+.save-form-card select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #eee;
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+    box-sizing: border-box;
+    background: white;
+}
+
+.save-form-card input:focus,
+.save-form-card textarea:focus,
+.save-form-card select:focus {
+    border-color: #c46a6a;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.mini-preview {
+    margin-top: 18px;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.mini-emoji {
+    font-size: 40px;
+}
+
+.mini-preview b {
+    font-family: Georgia, serif;
+    font-size: 18px;
+}
+
+.mini-preview span {
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.mini-preview small {
+    font-size: 11px;
+    opacity: 0.9;
+}
+
+.save-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #7a1020, #c46a6a);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 25px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 18px;
+    font-size: 15px;
+}
+
+.save-note {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin: 10px 0 0 !important;
+}
+
+.list-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.list-head h3 {
+    margin: 0;
+    color: #2b121a;
+}
+
+.fav-badge {
+    background: #fef2f2;
+    color: #dc2626;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.search-row {
+    margin-top: 15px;
+}
+
+.search-row input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1.5px solid #eee;
+    border-radius: 25px;
+    outline: none;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.search-row input:focus {
+    border-color: #c46a6a;
+}
+
+.filter-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.filter-row button {
+    background: #fff8f2;
+    border: 1.5px solid #eee;
+    padding: 7px 13px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    color: #555;
+}
+
+.filter-row button.active {
+    background: #7a1020;
+    color: white;
+    border-color: #7a1020;
+}
+
+.saved-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.saved-card {
+    border: 1.5px solid #f1f1f1;
+    border-radius: 18px;
+    overflow: hidden;
+    background: white;
+    transition: 0.25s;
+}
+
+.saved-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card-top {
+    position: relative;
+    padding: 20px 15px;
+    text-align: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+}
+
+.card-emoji {
+    font-size: 42px;
+}
+
+.fav-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.occ-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.card-top b {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+.card-top span {
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.card-body {
+    padding: 14px;
+}
+
+.card-msg {
+    font-size: 13px;
+    font-style: italic;
+    color: #555;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.card-meta {
+    font-size: 12px;
+    color: #2b121a;
+    font-weight: 700;
+    margin: 10px 0 4px;
+}
+
+.card-time {
+    font-size: 11px;
+    color: #aaa;
+    margin: 0 0 12px;
+}
+
+.card-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.card-actions button {
+    border: none;
+    padding: 8px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.btn-edit {
+    background: #fdf2f0;
+    color: #7a1020;
+}
+
+.btn-download {
+    background: #2b121a;
+    color: white;
+}
+
+.btn-share {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.btn-copy {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.btn-delete {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.empty-state {
+    grid-column: span 2;
+    text-align: center;
+    padding: 40px 20px;
+    background: #fff8f2;
+    border-radius: 16px;
+}
+
+.empty-icon {
+    font-size: 50px;
+}
+
+.empty-state h3 {
+    margin: 10px 0 5px;
+    color: #2b121a;
+}
+
+.empty-state p {
+    margin: 0;
+    color: #888;
+}
+
+@media (max-width: 900px) {
+    .save-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .saved-cards {
+        grid-template-columns: 1fr;
+    }
+}

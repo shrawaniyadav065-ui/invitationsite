@@ -1,0 +1,96 @@
+<div class="save-page">
+    <h1>Save Invitation 💾</h1>
+    <p>Save your design and manage all your invitations in one place!</p>
+
+
+    <div class="success-toast" *ngIf="showSuccess">
+        <span>✅</span> {{ savedMessage }}
+    </div>
+
+    <div class="save-grid">
+
+        <div class="save-form-card">
+            <h3>✨ Save Current Design</h3>
+
+            <label>Occasion</label>
+            <select [(ngModel)]="occasion">
+                <option *ngFor="let o of occasions.slice(1)" [value]="o">{{ o }}</option>
+            </select>
+
+            <label>Invitation Title</label>
+            <input [(ngModel)]="title" placeholder="Ex: Shravani Birthday Party">
+
+            <label>Names</label>
+            <input [(ngModel)]="names" placeholder="Ex: Shravani Yadav">
+
+            <div class="row">
+                <div><label>Date</label><input type="date" [(ngModel)]="date"></div>
+                <div><label>Venue</label><input [(ngModel)]="venue"></div>
+            </div>
+
+            <label>Message</label>
+            <textarea [(ngModel)]="message" rows="3"></textarea>
+
+
+            <div class="mini-preview" [style.background]="getThemeForOccasion(occasion)">
+                <div class="mini-emoji">{{ getEmojiForOccasion(occasion) }}</div>
+                <b>{{ title }}</b>
+                <span>{{ names }}</span>
+                <small>📅 {{ date }} | 📍 {{ venue }}</small>
+            </div>
+
+            <button class="save-btn" (click)="onSave()">💾 Save Invitation</button>
+            <p class="save-note">Your invitation will be saved in My Saved Invitations below.</p>
+        </div>
+
+
+        <div class="saved-list-card">
+            <div class="list-head">
+                <h3>My Saved Invitations ({{ filteredList.length }})</h3>
+                <span class="fav-badge">❤️ {{ favouriteCount }} Favourites</span>
+            </div>
+
+
+            <div class="search-row">
+                <input [(ngModel)]="searchText" placeholder="🔍 Search by title or name...">
+            </div>
+            <div class="filter-row">
+                <button *ngFor="let o of occasions" [class.active]="filterOccasion === o"
+                    (click)="filterOccasion = o">{{ o }}</button>
+            </div>
+
+
+            <div class="saved-cards">
+                <div class="saved-card" *ngFor="let item of filteredList">
+                    <div class="card-top" [style.background]="item.theme">
+                        <div class="card-emoji">{{ item.emoji }}</div>
+                        <button class="fav-btn" (click)="toggleFavourite(item)">{{ item.isFavourite ? '❤️' : '🤍'
+                            }}</button>
+                        <span class="occ-badge">{{ item.occasion }}</span>
+                        <b>{{ item.title }}</b>
+                        <span>{{ item.names }}</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-msg">"{{ item.message }}"</p>
+                        <p class="card-meta">📅 {{ item.date }} &nbsp;|&nbsp; 📍 {{ item.venue }}</p>
+                        <p class="card-time">🕒 {{ item.createdAt }}</p>
+                        <div class="card-actions">
+                            <button class="btn-edit" (click)="onEdit(item)">✏️ Edit</button>
+                            <button class="btn-download" (click)="onDownload(item)">⬇️ Download</button>
+                            <button class="btn-share" (click)="onShare(item)">🔗 Share</button>
+                            <button class="btn-copy" (click)="duplicateInvitation(item)">📋 Copy</button>
+                            <button class="btn-delete" (click)="deleteInvitation(item.id)">🗑️</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="empty-state" *ngIf="filteredList.length === 0">
+                    <div class="empty-icon">💌</div>
+                    <h3>No Invitations Found</h3>
+                    <p>Try different search or filter, or save a new invitation!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

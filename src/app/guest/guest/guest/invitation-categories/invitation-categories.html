@@ -1,0 +1,46 @@
+<div class="cat-page">
+
+
+    <div class="hero">
+        <span class="badge">✨ 500+ Premium Designs</span>
+        <h1>Choose Your Celebration 🎉</h1>
+        <p>Select a category – its templates will appear below immediately.</p>
+    </div>
+
+
+    <div class="cat-row">
+        <div class="cat-btn" *ngFor="let c of categories" [class.active]="selectedCategory === c.name"
+            (click)="selectCategory(c.name)">
+            <span class="cat-icon">{{c.icon}}</span>
+            <b>{{c.name}}</b>
+            <small>{{c.count}}</small>
+        </div>
+    </div>
+
+
+    <h2 class="section-title">{{selectedCategory}} Templates <span>({{filteredTemplates.length}})</span></h2>
+
+    
+    <div class="grid">
+        <div class="temp-card" *ngFor="let t of filteredTemplates">
+            <div class="img-box">
+                <img [src]="t.image" [alt]="t.title">
+                <span class="price">{{t.price}}</span>
+            </div>
+            <div class="temp-info">
+                <h3>{{t.title}}</h3>
+                <p>{{t.category}} Invitation • Editable</p>
+                <div class="btn-row">
+                    <button class="btn-view" routerLink="/template-details">View</button>
+                    <button class="btn-use" routerLink="/create">Use Template →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="empty" *ngIf="filteredTemplates.length === 0">
+        <p>No templates found for this category.</p>
+    </div>
+
+</div>

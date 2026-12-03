@@ -1,0 +1,443 @@
+.invite-home {
+    font-family: 'Segoe UI', sans-serif;
+    background: #fff7f8;
+    color: #3a1a24;
+    padding-bottom: 30px
+}
+
+.hero {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+    padding: 30px 6%
+}
+
+.hero-left {
+    flex: 1.1
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: #c4456d
+}
+
+.hero-left h1 {
+    font-size: 58px;
+    line-height: 1.02;
+    margin: 14px 0;
+    letter-spacing: -1px
+}
+
+.hero-left h1 span {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    color: #c4456d;
+    font-size: 52px
+}
+
+.hero-left p {
+    color: #7a5a64;
+    line-height: 1.6;
+    max-width: 480px
+}
+
+.hero-btns {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin: 20px 0;
+    flex-wrap: wrap
+}
+
+.btn-pink {
+    background: #c4456d;
+    color: #fff;
+    padding: 13px 26px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700
+}
+
+.btn-play {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #3a1a24;
+    font-weight: 700
+}
+
+.btn-play span {
+    background: #3a1a24;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 11px
+}
+
+.hero-mini {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 10px
+}
+
+.hero-mini span {
+    background: #fff;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .06)
+}
+
+.hero-mini b {
+    color: #c4456d
+}
+
+.hero-right {
+    flex: 1;
+    position: relative
+}
+
+.hero-right img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 28px;
+    box-shadow: 0 15px 35px rgba(196, 69, 109, .2)
+}
+
+.hero-card {
+    position: absolute;
+    bottom: 22px;
+    left: -14px;
+    background: #fff;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .15)
+}
+
+.hero-card span {
+    font-size: 26px
+}
+
+.hero-card div {
+    display: flex;
+    flex-direction: column
+}
+
+.hero-card small {
+    color: #888
+}
+
+.hero-badge {
+    position: absolute;
+    top: -10px;
+    right: 16px;
+    background: #ff8fb0;
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 50%;
+    text-align: center;
+    font-weight: 900;
+    font-size: 13px;
+    line-height: 1.1;
+    transform: rotate(5deg);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .15)
+}
+
+.hero-badge small {
+    font-size: 8px
+}
+
+.sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+    padding: 22px 6% 12px
+}
+
+.sec-head h2 {
+    font-size: 30px;
+    margin: 0;
+    font-family: Georgia, serif
+}
+
+.sec-head p {
+    color: #8a6a72;
+    margin: 4px 0 0
+}
+
+.sec-head .line {
+    width: 90px;
+    height: 1px;
+    background: #e8a8bb
+}
+
+.occ-grid {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 10px 6% 20px
+}
+
+.occ {
+    background: #fff;
+    width: 105px;
+    padding: 16px 8px;
+    text-align: center;
+    border-radius: 22px 22px 16px 16px;
+    text-decoration: none;
+    color: #3a1a24;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .05);
+    transition: .3s;
+    border: 1px solid #ffe4ea
+}
+
+.occ:hover {
+    transform: translateY(-5px);
+    background: #ffe4ea
+}
+
+.occ span {
+    font-size: 32px;
+    display: block
+}
+
+.occ b {
+    font-size: 13px;
+    display: block;
+    margin-top: 8px
+}
+
+.how {
+    background: #fff0f3;
+    padding: 10px 6% 28px
+}
+
+.how-grid {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 14px
+}
+
+.how-card {
+    background: #fff;
+    width: 260px;
+    padding: 22px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .06);
+    position: relative
+}
+
+.how-card .num {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    background: #7a1a3a;
+    color: #fff;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.how-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto;
+    background: #fff0f3;
+    border: 1px solid #ffc8d6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: #c4456d
+}
+
+.how-card h3 {
+    margin: 12px 0 6px
+}
+
+.how-card p {
+    color: #7a5a64;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0
+}
+
+.arrow {
+    font-size: 28px;
+    color: #c4456d
+}
+
+.featured {
+    padding: 10px 6%
+}
+
+.temp-grid {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 14px
+}
+
+.temp-card {
+    background: #fff;
+    width: 205px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .07);
+    transition: .3s;
+    cursor: pointer
+}
+
+.temp-card:hover {
+    transform: translateY(-6px)
+}
+
+.temp-card img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover
+}
+
+.temp-info {
+    padding: 12px 14px 14px
+}
+
+.temp-info b {
+    display: block;
+    font-size: 15px
+}
+
+.temp-info small {
+    color: #888;
+    display: block;
+    margin: 4px 0 8px
+}
+
+.temp-info span {
+    color: #c4456d;
+    font-weight: 700;
+    font-size: 13px
+}
+
+.center-btn {
+    text-align: center;
+    margin-top: 20px
+}
+
+.why {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 10px 6% 22px
+}
+
+.why-card {
+    background: #fff;
+    width: 240px;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .05);
+    border: 1px solid #ffe4ea
+}
+
+.why-card span {
+    font-size: 30px
+}
+
+.why-card h3 {
+    margin: 10px 0 6px
+}
+
+.why-card p {
+    color: #7a5a64;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0
+}
+
+.cta {
+    background: linear-gradient(135deg, #7a1a3a, #c4456d);
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 26px 28px;
+    margin: 0 6%;
+    border-radius: 22px;
+    flex-wrap: wrap
+}
+
+.cta h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin: 0 0 6px
+}
+
+.cta p {
+    margin: 0;
+    opacity: .9
+}
+
+.btn-cream {
+    background: #ffe8ee;
+    color: #7a1a3a;
+    padding: 12px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 800
+}
+
+@media(max-width:850px) {
+    .hero {
+        flex-direction: column
+    }
+
+    .hero-left h1 {
+        font-size: 40px
+    }
+
+    .hero-right img {
+        height: 320px
+    }
+
+    .how-grid {
+        flex-direction: column
+    }
+
+    .arrow {
+        transform: rotate(90deg)
+    }
+
+    .cta {
+        justify-content: center;
+        text-align: center
+    }
+}

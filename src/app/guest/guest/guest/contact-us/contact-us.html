@@ -1,0 +1,99 @@
+<div class="page-wrap">
+
+    <h1 class="main-title">Let's Talk! We Love To Hear From You</h1>
+    <p class="main-sub">Have a question, need a custom design, or facing any issue? Send us a message.</p>
+
+    <!-- 4 CARDS -->
+    <div class="top-cards">
+        <div class="top-card">
+            <div class="icon">📞</div>
+            <h3>Call Us</h3>
+            <b>+91 98765 43210</b>
+            <p>Mon - Sat, 9 AM to 6 PM</p>
+        </div>
+        <div class="top-card">
+            <div class="icon green">💬</div>
+            <h3>WhatsApp</h3>
+            <b>+91 98765 43210</b>
+            <p>Fast Reply, Chat Now</p>
+        </div>
+        <div class="top-card">
+            <div class="icon">✉️</div>
+            <h3>Email Us</h3>
+            <b>hello@invitekaro.com</b>
+            <p>We Reply Within 24 Hours</p>
+        </div>
+        <div class="top-card">
+            <div class="icon">📍</div>
+            <h3>Visit Us</h3>
+            <b>Satara, Maharashtra</b>
+            <p>Maharashtra, India - 415001</p>
+        </div>
+    </div>
+
+    <!-- MIDDLE - IMAGE + FORM -->
+    <div class="middle-grid">
+
+        <!-- LEFT - IMAGE -->
+        <div class="left-img">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800" alt="Invitation" />
+            <div class="img-overlay">
+                <h2>Need A Custom Invitation?</h2>
+                <p>Don't like any template? We will make a special one only for you.</p>
+                <button class="yellow-btn">Request Custom Design</button>
+            </div>
+        </div>
+
+        <!-- RIGHT - FORM -->
+        <div class="form-card">
+            <h2>Send Us A Message</h2>
+            <p class="form-sub">Fill the form below, we will get back to you soon.</p>
+
+            <label>Your Name *</label>
+            <input [(ngModel)]="name" placeholder="Enter your full name" />
+
+            <label>Email Address *</label>
+            <input [(ngModel)]="email" placeholder="Enter your email" />
+
+            <label>Subject *</label>
+            <select [(ngModel)]="subject">
+                <option *ngFor="let s of subjects" [value]="s">{{ s }}</option>
+            </select>
+
+            <label>Your Message *</label>
+            <textarea [(ngModel)]="message" placeholder="Type your message here"></textarea>
+
+            <button (click)="sendMessage()" class="send-btn">Send Message</button>
+            <p class="msg">{{ msg }}</p>
+        </div>
+    </div>
+
+    <!-- FAQ -->
+    <h2 class="faq-title">Frequently Asked Questions</h2>
+    <div class="faq-grid">
+        <div class="faq-card">
+            <h3>How fast will I get my invitation?</h3>
+            <p>Within 2 minutes after customization. You can download it instantly.</p>
+        </div>
+        <div class="faq-card">
+            <h3>Can I edit after download?</h3>
+            <p>Yes, you can edit your invitation anytime from your account.</p>
+        </div>
+        <div class="faq-card">
+            <h3>Is there any free template?</h3>
+            <p>Yes, we have 100+ free templates. No payment needed.</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <h2>♥ Invitation World</h2>
+        <p>Your special moment, our beautiful Invitation Card</p>
+        <div class="footer-links">
+            <span><b>Quick Links</b><br />Home<br />My Profile</span>
+            <span><b>Locate Us</b><br />Satara, Maharashtra<br />India - 415001</span>
+            <span><b>Address</b><br />Satara, Maharashtra<br />India - 415001</span>
+        </div>
+    </div>
+
+</div>

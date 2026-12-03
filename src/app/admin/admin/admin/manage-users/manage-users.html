@@ -1,0 +1,137 @@
+<div class="dark-users">
+
+
+    <div class="top-header">
+        <div>
+            <p class="breadcrumb">Admin / Users</p>
+            <h1>👥 Manage Users</h1>
+            <p class="sub">{{ filteredUsers.length }} users found • Manage your lovely customers!</p>
+        </div>
+        <div class="header-actions">
+            <input [(ngModel)]="searchText" placeholder="🔍 Search name, email, city...">
+            <button class="export-btn">⬇️ Export</button>
+        </div>
+    </div>
+
+
+    <div class="mini-stats">
+        <div><span>👥</span>
+            <div><b>{{ totalUsers }}</b>
+                <p>Total Users</p>
+            </div>
+        </div>
+        <div><span>🟢</span>
+            <div><b>{{ activeUsers }}</b>
+                <p>Active Now</p>
+            </div>
+        </div>
+        <div><span>👑</span>
+            <div><b>{{ vipUsers }}</b>
+                <p>VIP Users</p>
+            </div>
+        </div>
+        <div><span>💰</span>
+            <div><b>₹{{ totalRevenue }}</b>
+                <p>Total Revenue</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="filter-row">
+        <button *ngFor="let f of filters" [class.active]="activeFilter===f" (click)="setFilter(f)">{{ f }}</button>
+        <span class="result">{{ filteredUsers.length }} users</span>
+    </div>
+
+
+    <div class="user-grid">
+        <div class="user-card" *ngFor="let u of filteredUsers" [class.blocked-card]="u.status==='Blocked'">
+
+
+            <div class="card-top">
+                <div class="avatar-wrap" (click)="viewUser(u)">
+                    <img [src]="u.img">
+                    <span class="online-dot" *ngIf="u.isOnline"></span>
+                    <span class="level-badge" [class.vip]="u.level==='VIP'" [class.new]="u.level==='New'">{{ u.level ===
+                        'VIP' ? '👑 VIP' : u.level }}</span>
+                </div>
+                <div class="user-basic">
+                    <b>{{ u.name }}</b>
+                    <p>📍 {{ u.city }} • {{ u.lastActive }}</p>
+                    <span class="status" [class.blocked]="u.status==='Blocked'">{{ u.status === 'Active' ? '● Active' :
+                        '● Blocked' }}</span>
+                </div>
+                <button class="more-btn" (click)="viewUser(u)">👁️</button>
+            </div>
+
+
+            <div class="contact">
+                <p>✉️ {{ u.email }}</p>
+                <p>📞 {{ u.phone }}</p>
+            </div>
+
+
+            <div class="user-stats">
+                <div><b>{{ u.orders }}</b><span>Orders</span></div>
+                <div><b>₹{{ u.spent }}</b><span>Spent</span></div>
+                <div><b>{{ u.designs }}</b><span>Designs</span></div>
+            </div>
+
+
+            <div class="spent-bar">
+                <div class="spent-fill" [style.width.%]="u.spent > 4000 ? 100 : u.spent / 40"></div>
+            </div>
+            <p class="joined">Joined: {{ u.joined }} • {{ u.spent >= 2000 ? 'Top Customer 🏆' : 'Growing Customer 📈' }}
+            </p>
+
+
+            <div class="actions">
+                <button class="msg" (click)="sendMessage(u)">💌 Message</button>
+                <button class="vip-btn" [class.active]="u.level==='VIP'" (click)="makeVIP(u)">👑 {{ u.level === 'VIP' ?
+                    'VIP' : 'Make VIP' }}</button>
+                <button class="block" (click)="toggleBlock(u)">{{ u.status === 'Active' ? '🚫' : '✅' }}</button>
+                <button class="del" (click)="deleteUser(u.id)">🗑️</button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="empty" *ngIf="filteredUsers.length===0">
+        <span>😢</span>
+        <h3>No Users Found!</h3>
+        <p>Try another filter or search.</p>
+    </div>
+
+
+    <div class="modal-bg" *ngIf="selectedUser">
+        <div class="modal">
+            <button class="close" (click)="closeUser()">✕</button>
+            <div class="modal-top">
+                <img [src]="selectedUser.img">
+                <div>
+                    <h2>{{ selectedUser.name }} <span *ngIf="selectedUser.level==='VIP'">👑</span></h2>
+                    <p>{{ selectedUser.email }}</p>
+                    <p>📍 {{ selectedUser.city }} • Joined {{ selectedUser.joined }}</p>
+                </div>
+            </div>
+            <div class="modal-stats">
+                <div><b>{{ selectedUser.orders }}</b><span>Orders</span></div>
+                <div><b>₹{{ selectedUser.spent }}</b><span>Spent</span></div>
+                <div><b>{{ selectedUser.designs }}</b><span>Designs</span></div>
+                <div><b>{{ selectedUser.level }}</b><span>Level</span></div>
+            </div>
+            <div class="modal-info">
+                <p><b>📞 Phone:</b> {{ selectedUser.phone }}</p>
+                <p><b>🕒 Last Active:</b> {{ selectedUser.lastActive }}</p>
+                <p><b>📌 Status:</b> {{ selectedUser.status }}</p>
+            </div>
+            <div class="modal-btns">
+                <button class="msg-big" (click)="sendMessage(selectedUser)">💌 Send Message</button>
+                <button class="block-big" (click)="toggleBlock(selectedUser)">{{ selectedUser.status === 'Active' ? '🚫
+                    Block User' : '✅ Unblock User' }}</button>
+            </div>
+        </div>
+    </div>
+
+</div>

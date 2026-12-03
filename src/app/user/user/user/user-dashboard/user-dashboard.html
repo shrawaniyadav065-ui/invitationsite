@@ -1,0 +1,82 @@
+<div class="dashboard">
+    <div class="greeting-card">
+        <div>
+            <p class="date">📅 {{ todayDate }}</p>
+            <h1>Hello, {{ userName }}! 👋</h1>
+            <p class="subtitle">Ready to create something beautiful today? Your next invitation is just one click away.
+            </p>
+            <div class="greeting-btns">
+                <button routerLink="/user/create-invitation" class="btn-create">+ Create Invitation</button>
+                <button routerLink="/user/browse-templates" class="btn-browse">Browse Templates →</button>
+            </div>
+        </div>
+        <div class="greeting-right">
+            <div class="big-emoji">💌</div>
+            <div class="floating-card">✨ 18+ New Templates<br><span>Just for you</span></div>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card" *ngFor="let s of stats">
+            <div class="stat-icon" [style.background]="s.color">{{ s.icon }}</div>
+            <div>
+                <h2>{{ s.value }}</h2>
+                <p>{{ s.label }}</p><span>{{ s.sub }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-grid">
+        <div class="left-col">
+            <div class="section-head">
+                <h3>🔥 Trending This Week</h3><a routerLink="/user/browse-templates">View All →</a>
+            </div>
+            <div class="trending-list">
+                <div class="trend-card" *ngFor="let t of trending" routerLink="/user/browse-templates">
+                    <div class="trend-emoji" [style.background]="t.bg">{{ t.emoji }}</div>
+                    <div class="trend-info"><span class="trend-cat">{{ t.category }}</span>
+                        <h4>{{ t.title }}</h4>
+                        <p>❤️ {{ t.likes }} people loved this</p>
+                    </div>
+                    <button class="use-btn">Use →</button>
+                </div>
+            </div>
+
+            <div class="section-head" style="margin-top: 25px;">
+                <h3>🎉 Browse By Occasion</h3>
+            </div>
+            <div class="occasion-grid">
+                <div class="occasion-card" *ngFor="let o of occasions" routerLink="/user/browse-templates">
+                    <span class="occ-emoji">{{ o.emoji }}</span><b>{{ o.name }}</b><small>{{ o.count }}</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-col">
+            <div class="recent-box">
+                <h3>🕒 My Recent Designs</h3>
+                <div class="recent-item" *ngFor="let r of recentDesigns">
+                    <div><b>{{ r.title }}</b>
+                        <p>{{ r.date }}</p>
+                    </div>
+                    <span class="status" [style.background]="r.color" [style.color]="r.text">{{ r.status }}</span>
+                </div>
+                <button class="view-all" routerLink="/user/my-designs">View All My Designs →</button>
+            </div>
+
+            <div class="quick-box">
+                <h3>⚡ Quick Actions</h3>
+                <button routerLink="/user/create-invitation">🎨 Create New Design</button>
+                <button routerLink="/user/my-profile">👤 Edit My Profile</button>
+                <button routerLink="/user/give-feedback">⭐ Give Feedback</button>
+                <button routerLink="/user/my-designs">🖼️ Download Designs</button>
+            </div>
+
+            <div class="tip-box">
+                <h3>💡 Design Tip Of The Day</h3>
+                <p>"Mauve + Gold colour combo is best for birthday! Try your Mauve Birthday template."</p>
+                <button routerLink="/user/browse-templates">Try Now →</button>
+            </div>
+        </div>
+    </div>
+</div>

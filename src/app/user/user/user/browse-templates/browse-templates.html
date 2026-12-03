@@ -1,0 +1,44 @@
+<div class="browse">
+    <div class="head">
+        <div>
+            <h1>🎨 Browse Templates</h1>
+            <p>16 beautiful designs - pick your favourite!</p>
+        </div>
+        <input [(ngModel)]="search" placeholder="🔍 Search templates...">
+    </div>
+
+    <div class="cats">
+        <button *ngFor="let c of categories" [class.active]="category===c" (click)="category=c">{{ c }}</button>
+        <span>{{ filtered.length }} found</span>
+    </div>
+
+    <div class="grid">
+        <div class="card" *ngFor="let t of filtered" (click)="view(t)">
+            <div class="img">
+                <img [src]="t.img" loading="lazy">
+                <span class="tag" *ngIf="t.tag">{{ t.tag }}</span>
+                <button class="like" [class.on]="isLiked(t.id)" (click)="toggleLike(t.id,$event)">{{ isLiked(t.id) ?
+                    '❤️' : '🤍' }} {{ t.likes }}</button>
+            </div>
+            <div class="body">
+                <div class="row"><b>{{ t.title }}</b><span class="cat">{{ t.category }}</span></div>
+                <div class="stars">⭐ {{ t.rating }} • {{ t.likes }} likes</div>
+                <div class="row price"><span><b>₹{{ t.price }}</b> <s>₹{{ t.old }}</s></span><button>Add +</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="empty" *ngIf="filtered.length===0">😢 No templates found</div>
+
+    <div class="modal-bg" *ngIf="selected">
+        <div class="modal">
+            <button class="x" (click)="close()">✕</button>
+            <img [src]="selected.img">
+            <h2>{{ selected.title }}</h2>
+            <p>⭐ {{ selected.rating }} • {{ selected.category }} • ❤️ {{ selected.likes }} likes</p>
+            <p class="price2">₹{{ selected.price }} <s>₹{{ selected.old }}</s></p>
+            <button class="buy">Buy Now →</button>
+        </div>
+    </div>
+</div>

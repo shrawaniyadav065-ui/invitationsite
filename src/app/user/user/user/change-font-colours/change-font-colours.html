@@ -1,0 +1,92 @@
+<div class="colour-page">
+    <h1>Change Font Colour 🎨</h1>
+    <p>Select text, select colour - Done!</p>
+
+    <div class="colour-grid">
+
+        <div class="picker-card">
+            <h3>1. Select Text</h3>
+            <div class="text-list">
+                <button (click)="selectText('title')" [class.active]="selectedText === 'title'">
+                    <span class="dot" [style.background]="texts.title.color"></span> Title <span>→</span>
+                </button>
+                <button (click)="selectText('names')" [class.active]="selectedText === 'names'">
+                    <span class="dot" [style.background]="texts.names.color"></span> Names <span>→</span>
+                </button>
+                <button (click)="selectText('message')" [class.active]="selectedText === 'message'">
+                    <span class="dot" [style.background]="texts.message.color"></span> Message <span>→</span>
+                </button>
+                <button (click)="selectText('date')" [class.active]="selectedText === 'date'">
+                    <span class="dot" [style.background]="texts.date.color"></span> Date & Time <span>→</span>
+                </button>
+            </div>
+
+            <h3>2. Select Colour</h3>
+            <div class="color-grid">
+                <button *ngFor="let c of colors" class="color-btn" [class.active]="current.color === c.code"
+                    (click)="changeColor(c.code)">
+                    <span class="color-circle" [style.background]="c.code"></span>
+                    <small>{{ c.name }}</small>
+                </button>
+            </div>
+
+            <h3>3. Your Custom Colour</h3>
+            <div class="custom-row">
+                <input type="color" [(ngModel)]="customColor" (input)="applyCustomColor()" class="custom-picker">
+                <div class="custom-info">
+                    <b>{{ customColor }}</b>
+                    <p>Click on colour picker to choose any colour!</p>
+                </div>
+                <button class="apply-btn" (click)="applyCustomColor()">Apply</button>
+            </div>
+
+            <div class="current-box">
+                <p>Now Editing: <b>{{ selectedText }}</b></p>
+                <p>Current Colour: <span class="current-dot" [style.background]="current.color"></span> <b>{{
+                        current.color }}</b></p>
+            </div>
+
+            <div class="action-row">
+                <button class="save-btn" (click)="onSave()">Save Colour</button>
+                <button class="reset-btn" (click)="resetColor()">Reset</button>
+            </div>
+        </div>
+
+
+        <div class="preview-card">
+            <div class="preview-head">
+                <h3>Live Preview</h3>
+                <span class="live-dot">● LIVE</span>
+            </div>
+
+            <div class="invitation-preview">
+                <div class="inv-top">INVITATION</div>
+                <div class="inv-emoji">🎂</div>
+
+                <div class="inv-text" (click)="selectText('title')" [class.selected]="selectedText === 'title'"
+                    [style.color]="texts.title.color">
+                    {{ texts.title.value }}
+                </div>
+
+                <div class="inv-text names" (click)="selectText('names')" [class.selected]="selectedText === 'names'"
+                    [style.color]="texts.names.color">
+                    {{ texts.names.value }}
+                </div>
+
+                <div class="inv-line"></div>
+
+                <div class="inv-text msg" (click)="selectText('message')" [class.selected]="selectedText === 'message'"
+                    [style.color]="texts.message.color">
+                    {{ texts.message.value }}
+                </div>
+
+                <div class="inv-text date" (click)="selectText('date')" [class.selected]="selectedText === 'date'"
+                    [style.color]="texts.date.color">
+                    📅 {{ texts.date.value }}
+                </div>
+            </div>
+
+            <p class="hint">Click on any text in preview to select it!</p>
+        </div>
+    </div>
+</div>

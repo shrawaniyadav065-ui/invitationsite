@@ -1,0 +1,57 @@
+<div class="logout-page">
+
+
+    <div class="logout-card" *ngIf="!isLoggingOut && !showGoodbye">
+        <button class="close-btn" (click)="cancelLogout()">✕</button>
+
+        <div class="user-section">
+            <img [src]="userImage" alt="User">
+            <div class="online-dot"></div>
+        </div>
+
+        <h1>Leaving So Soon, {{ userName }}? 🥺</h1>
+        <p class="sub">We will miss your beautiful designs! Come back soon.</p>
+
+        <div class="stats-box">
+            <div><b>12</b><span>Designs</span></div>
+            <div><b>4.9★</b><span>Your Rating</span></div>
+            <div><b>45</b><span>Likes</span></div>
+        </div>
+
+        <label class="q-label">Why are you leaving? (Optional)</label>
+        <div class="reasons">
+            <button *ngFor="let r of reasons" [class.active]="selectedReason === r.label"
+                (click)="selectReason(r.label)">
+                {{ r.emoji }} {{ r.label }}
+            </button>
+        </div>
+
+        <div class="btn-row">
+            <button class="stay-btn" (click)="stayLoggedIn()">💖 Stay Here</button>
+            <button class="logout-btn" (click)="startLogout()">🚪 Yes, Logout</button>
+        </div>
+
+        <p class="safe-note">🔒 Your designs are 100% safe. We saved everything!</p>
+    </div>
+
+
+    <div class="logout-card countdown-card" *ngIf="isLoggingOut && !showGoodbye">
+        <div class="big-emoji">👋</div>
+        <h1>Logging You Out...</h1>
+        <div class="count-num">{{ countdown }}</div>
+        <p>See you soon, {{ userName }}!</p>
+        <div class="progress-bar">
+            <div class="fill" [style.width.%]="(5 - countdown) * 20"></div>
+        </div>
+        <button class="cancel-link" (click)="cancelLogout()">Cancel Logout</button>
+    </div>
+
+
+    <div class="logout-card goodbye-card" *ngIf="showGoodbye">
+        <div class="big-emoji">💌</div>
+        <h1>Bye Bye, {{ userName }}!</h1>
+        <p>Thanks for creating with us today.<br>Your designs are waiting for you!</p>
+        <div class="loader">Redirecting to Login...</div>
+    </div>
+
+</div>

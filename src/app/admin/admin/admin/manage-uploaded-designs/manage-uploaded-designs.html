@@ -1,0 +1,149 @@
+<div class="dark-uploaded">
+
+
+    <div class="top-header">
+        <div>
+            <p class="breadcrumb">Admin / Uploaded Designs</p>
+            <h1>📤 Manage Uploaded Designs</h1>
+            <p class="sub">Review designs uploaded by designers & users!</p>
+        </div>
+        <div class="header-actions">
+            <input [(ngModel)]="searchText" placeholder="🔍 Search design, designer...">
+            <button class="export-btn">⬇️ Export</button>
+        </div>
+    </div>
+
+
+    <div class="mini-stats">
+        <div><span>🎨</span>
+            <div><b>{{ totalCount }}</b>
+                <p>Total Uploaded</p>
+            </div>
+        </div>
+        <div><span>⏳</span>
+            <div><b>{{ pendingCount }}</b>
+                <p>Waiting Approval</p>
+            </div>
+        </div>
+        <div><span>✅</span>
+            <div><b>{{ approvedCount }}</b>
+                <p>Approved Live</p>
+            </div>
+        </div>
+        <div><span>👁️</span>
+            <div><b>{{ totalViews }}</b>
+                <p>Total Views</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="filter-row">
+        <button *ngFor="let f of filters" [class.active]="activeFilter===f" (click)="setFilter(f)">{{ f }}</button>
+        <span class="result">{{ filteredDesigns.length }} designs</span>
+    </div>
+
+
+    <div class="design-grid">
+        <div class="design-card" *ngFor="let d of filteredDesigns">
+
+
+            <div class="img-box" (click)="viewDesign(d)">
+                <img [src]="d.img">
+                <div class="img-overlay"><span>👁️ Quick View</span></div>
+                <span class="status-badge" [class.pending]="d.status==='Pending'"
+                    [class.approved]="d.status==='Approved'" [class.rejected]="d.status==='Rejected'">{{ d.status
+                    }}</span>
+                <span class="featured-badge" *ngIf="d.isFeatured">⭐ Featured</span>
+                <span class="trending-badge" *ngIf="d.isTrending">🔥 Trending</span>
+                <span class="price-badge">₹{{ d.price }}</span>
+            </div>
+
+
+            <div class="info">
+                <div class="info-top">
+                    <b>{{ d.title }}</b>
+                    <span class="cat">{{ d.category }}</span>
+                </div>
+
+
+                <div class="designer-row">
+                    <img [src]="d.designerImg">
+                    <div><b>{{ d.designer }}</b>
+                        <p>{{ d.designerLevel }} • {{ d.uploaded }}</p>
+                    </div>
+                    <span class="views">👁️ {{ d.views }}</span>
+                </div>
+
+
+                <div class="design-stats">
+                    <span>❤️ {{ d.likes }}</span>
+                    <span>📥 {{ d.downloads }} downloads</span>
+                    <span>👁️ {{ d.views }}</span>
+                </div>
+
+
+                <div class="popular-bar">
+                    <div class="popular-fill" [style.width.%]="d.likes > 300 ? 100 : d.likes / 3"></div>
+                </div>
+                <p class="popular-text">{{ d.likes >= 200 ? 'Super Popular! 🏆' : d.likes >= 100 ? 'Popular 📈' : 'New
+                    Design ✨' }}</p>
+
+
+                <div class="actions">
+                    <button class="approve" *ngIf="d.status==='Pending'" (click)="approveDesign(d)">✅ Approve</button>
+                    <button class="reject" *ngIf="d.status==='Pending'" (click)="rejectDesign(d)">❌ Reject</button>
+                    <button class="feature" [class.active]="d.isFeatured" (click)="toggleFeatured(d)">⭐ {{ d.isFeatured
+                        ? 'Featured' : 'Feature' }}</button>
+                    <button class="icon-btn" (click)="viewDesign(d)" title="View">👁️</button>
+                    <button class="icon-btn del" (click)="deleteDesign(d.id)" title="Delete">🗑️</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="empty" *ngIf="filteredDesigns.length===0">
+        <span>😢</span>
+        <h3>No Designs Found!</h3>
+        <p>Try another filter.</p>
+    </div>
+
+
+    <div class="modal-bg" *ngIf="selectedDesign">
+        <div class="modal">
+            <button class="close" (click)="closeDesign()">✕</button>
+            <img [src]="selectedDesign.img" class="modal-img">
+            <div class="modal-head">
+                <div>
+                    <h2>{{ selectedDesign.title }}</h2>
+                    <p>{{ selectedDesign.category }} • ₹{{ selectedDesign.price }}</p>
+                </div>
+                <span class="status-badge" [class.pending]="selectedDesign.status==='Pending'"
+                    [class.approved]="selectedDesign.status==='Approved'"
+                    [class.rejected]="selectedDesign.status==='Rejected'">{{ selectedDesign.status }}</span>
+            </div>
+            <div class="modal-designer">
+                <img [src]="selectedDesign.designerImg">
+                <div><b>{{ selectedDesign.designer }}</b>
+                    <p>{{ selectedDesign.designerLevel }} • Uploaded {{ selectedDesign.uploaded }}</p>
+                </div>
+            </div>
+            <div class="modal-stats">
+                <div><b>{{ selectedDesign.likes }}</b><span>Likes</span></div>
+                <div><b>{{ selectedDesign.downloads }}</b><span>Downloads</span></div>
+                <div><b>{{ selectedDesign.views }}</b><span>Views</span></div>
+                <div><b>₹{{ selectedDesign.price }}</b><span>Price</span></div>
+            </div>
+            <div class="modal-btns">
+                <button class="approve" *ngIf="selectedDesign.status==='Pending'"
+                    (click)="approveDesign(selectedDesign); closeDesign()">✅ Approve</button>
+                <button class="reject" *ngIf="selectedDesign.status==='Pending'"
+                    (click)="rejectDesign(selectedDesign); closeDesign()">❌ Reject</button>
+                <button class="download" (click)="downloadDesign(selectedDesign)">📥 Download</button>
+            </div>
+        </div>
+    </div>
+
+</div>

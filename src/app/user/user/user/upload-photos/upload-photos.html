@@ -1,0 +1,107 @@
+<div class="upload-page">
+    <h1>Upload Photos 📸</h1>
+    <p>Add your favourite memories to your invitation!</p>
+
+    <div class="upload-grid">
+
+        <div class="left-card">
+
+            <div class="drop-box" [class.dragging]="isDragging" (dragover)="onDragOver($event)"
+                (dragleave)="onDragLeave()" (drop)="onDrop($event)" (click)="fileInput.click()">
+                <div class="drop-icon">📸</div>
+                <h3>Drag & Drop Photos Here</h3>
+                <p>or click to browse from your device</p>
+                <button class="browse-btn" type="button">Browse Photos</button>
+                <small>JPG, PNG, WEBP • Max {{ maxPhotos }} Photos • Upto 5MB each</small>
+                <input #fileInput type="file" accept="image/*" multiple (change)="onFilesSelected($event)" hidden>
+            </div>
+
+            <div class="quick-actions">
+                <button (click)="loadSamples()">✨ Try Sample Photos</button>
+                <button (click)="clearAll()" class="clear">🗑️ Clear All</button>
+                <span class="count">{{ photos.length }} / {{ maxPhotos }} Photos</span>
+            </div>
+
+
+            <div class="progress-box">
+                <div class="progress-top"><span>Uploaded</span><span>{{ photos.length }} / {{ maxPhotos }}</span></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" [style.width.%]="(photos.length / maxPhotos) * 100"></div>
+                </div>
+            </div>
+
+
+            <div class="photo-grid" *ngIf="photos.length > 0">
+                <div class="photo-card" *ngFor="let p of photos; let i = index" [class.cover]="coverIndex === i">
+                    <img [src]="p.url" alt="Uploaded Photo">
+
+                    <span class="cover-badge" *ngIf="coverIndex === i">⭐ Cover Photo</span>
+                    <span class="number-badge">{{ i + 1 }}</span>
+
+                    <button class="remove-btn" (click)="removePhoto(i)">✕</button>
+
+                    <div class="photo-info">
+                        <b>{{ p.name | slice:0:18 }}</b>
+                        <small>{{ p.size }}</small>
+                    </div>
+
+                    <div class="photo-actions">
+                        <button (click)="moveLeft(i)" [disabled]="i === 0">←</button>
+                        <button (click)="setAsCover(i)" class="cover-btn">{{ coverIndex === i ? 'Cover ✓' : 'Set Cover'
+                            }}</button>
+                        <button (click)="moveRight(i)" [disabled]="i === photos.length - 1">→</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="empty-state" *ngIf="photos.length === 0">
+                <div class="empty-icon">🖼️</div>
+                <h3>No Photos Yet</h3>
+                <p>Upload your photos and they will appear here.<br>Your invitation will look 10x more beautiful with
+                    photos!</p>
+            </div>
+
+            <button class="save-btn" (click)="onSave()">💾 Save Photos ({{ photos.length }})</button>
+        </div>
+
+
+        <div class="preview-card">
+            <div class="preview-head">
+                <h3>Live Preview 👁️</h3>
+                <span class="live-dot">● LIVE</span>
+            </div>
+
+            <div class="invitation-preview">
+                <div class="inv-top">INVITATION</div>
+                <div class="inv-title">Shravani Birthday Party</div>
+                <div class="inv-names">Shravani Yadav</div>
+
+
+                <div class="cover-preview" *ngIf="photos.length > 0">
+                    <img [src]="photos[coverIndex].url" alt="Cover Photo">
+                    <span class="cover-label">⭐ Cover Photo</span>
+                </div>
+                <div class="no-cover" *ngIf="photos.length === 0">
+                    <span>📸</span>
+                    <p>Your Cover Photo<br>Will Appear Here</p>
+                </div>
+
+                <p class="inv-msg">Good Food + Great Vibes - Lets Celebrate!</p>
+                <p class="inv-date">📅 12 October 2026 | 📍 Satara, Maharashtra</p>
+
+
+                <div class="mini-gallery" *ngIf="photos.length > 1">
+                    <img *ngFor="let p of photos; let i = index" [src]="p.url" [class.active]="coverIndex === i"
+                        (click)="setAsCover(i)" alt="Gallery Photo">
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <h3>💡 Pro Tip</h3>
+                <p>First photo becomes your <b>Cover Photo</b>. Click <b>Set Cover</b> on any photo to make it your
+                    cover. Use ← → to reorder photos.</p>
+            </div>
+        </div>
+    </div>
+</div>

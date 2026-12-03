@@ -1,0 +1,38 @@
+<div class="search-page">
+    <div class="hero">
+        <h1>Find Your Perfect Invitation 💌</h1>
+        <p>Search from 24+ beautiful premium designs</p>
+        <div class="search-box">
+            <span>🔍</span>
+            <input placeholder="Search Wedding, Birthday..." [(ngModel)]="searchText" name="searchText">
+            <button class="search-btn">Search</button>
+        </div>
+        <div class="chips">
+            <button *ngFor="let c of categories" (click)="selectedCategory = c"
+                [class.active]="selectedCategory === c">{{c}}</button>
+        </div>
+    </div>
+
+    <div class="result-bar">
+        <h3>{{filteredTemplates.length}} Templates Found</h3>
+        <p>Showing best results for you</p>
+    </div>
+
+    <div class="grid">
+        <div class="card" *ngFor="let t of filteredTemplates">
+            <div class="img-box">
+                <img [src]="t.image" (error)="onImgError($event)" alt="{{t.name}}" loading="lazy">
+                <span class="price">{{t.price}}</span>
+                <span class="rating">{{t.rating}}</span>
+            </div>
+            <h3>{{t.name}}</h3>
+            <p>{{t.category}} Invitation</p>
+            <button class="btn" routerLink="/template-details">View Details →</button>
+        </div>
+    </div>
+
+    <div *ngIf="filteredTemplates.length === 0" class="no-result">
+        <h2>😔 No Templates Found</h2>
+        <p>Try searching for Wedding or Birthday</p>
+    </div>
+</div>

@@ -1,0 +1,126 @@
+<div class="dark-templates">
+
+
+    <div class="top-header">
+        <div>
+            <p class="breadcrumb">Admin / Templates</p>
+            <h1>🎨 Manage Templates</h1>
+            <p class="sub">{{ filteredTemplates.length }} Templates • {{ templates.length }} Total • Make your shop
+                beautiful!</p>
+        </div>
+        <div class="header-actions">
+            <input [(ngModel)]="searchText" placeholder="🔍 Search template...">
+            <button class="add-btn" (click)="openAdd()">+ New Template</button>
+        </div>
+    </div>
+
+
+    <div class="filter-row">
+        <button *ngFor="let f of filters" [class.active]="activeFilter===f" (click)="setFilter(f)">{{ f }}</button>
+        <span class="result-count">{{ filteredTemplates.length }} found</span>
+    </div>
+
+
+    <div class="template-grid">
+        <div class="template-card" *ngFor="let t of filteredTemplates">
+
+
+            <div class="img-box" (click)="openPreview(t)">
+                <img [src]="t.img">
+                <div class="img-overlay">
+                    <span class="view-btn">👁️ Quick View</span>
+                </div>
+                <span class="badge-hot" *ngIf="t.isHot">🔥 HOT</span>
+                <span class="badge-new" *ngIf="t.isNew">✨ NEW</span>
+                <span class="status-dot" [class.hidden]="t.status==='Hidden'">{{ t.status === 'Active' ? '● Live' : '●
+                    Hidden' }}</span>
+            </div>
+
+
+            <div class="info">
+                <div class="info-top">
+                    <b>{{ t.name }}</b>
+                    <span class="cat">{{ t.category }}</span>
+                </div>
+                <div class="meta">
+                    <span>💰 ₹{{ t.price }}</span>
+                    <span>🛍️ {{ t.sales }} sold</span>
+                    <span>❤️ {{ t.likes }}</span>
+                </div>
+
+
+                <div class="sales-bar">
+                    <div class="sales-fill" [style.width.%]="t.sales > 100 ? 100 : t.sales"></div>
+                </div>
+                <p class="sales-text">{{ t.sales }} sales • {{ t.sales >= 100 ? 'Best Seller! 🏆' : 'Growing 📈' }}</p>
+
+
+                <div class="actions">
+                    <button class="act-btn eye" (click)="openPreview(t)" title="Preview">👁️</button>
+                    <button class="act-btn copy" (click)="duplicateTemplate(t)" title="Duplicate">📋</button>
+                    <button class="act-btn fire" [class.active]="t.isHot" (click)="makeHot(t)"
+                        title="Make Hot">🔥</button>
+                    <button class="act-btn hide" (click)="toggleStatus(t)" title="Hide / Show">{{ t.status === 'Active'
+                        ? '🙈' : '👁️' }}</button>
+                    <button class="act-btn del" (click)="deleteTemplate(t.id)" title="Delete">🗑️</button>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="add-card" (click)="openAdd()">
+            <span class="plus">+</span>
+            <b>Add New Template</b>
+            <p>Click to create magic ✨</p>
+        </div>
+    </div>
+
+
+    <div class="empty" *ngIf="filteredTemplates.length===0">
+        <span>😢</span>
+        <h3>No Templates Found!</h3>
+        <p>Try another filter or add a new template.</p>
+        <button (click)="openAdd()">+ Add Template</button>
+    </div>
+
+
+    <div class="modal-bg" *ngIf="showAddModal">
+        <div class="modal">
+            <button class="close" (click)="closeAdd()">✕</button>
+            <h2>✨ Create New Template</h2>
+            <p>Fill details to add a beautiful template</p>
+            <label>Template Name</label>
+            <input [(ngModel)]="newName" placeholder="Ex: Royal Haldi Card">
+            <label>Price ₹</label>
+            <input [(ngModel)]="newPrice" type="number" placeholder="299">
+            <label>Category</label>
+            <select [(ngModel)]="newCategory">
+                <option>Birthday</option>
+                <option>Wedding</option>
+                <option>Festival</option>
+                <option>Baby Shower</option>
+            </select>
+            <button class="create-btn" (click)="addTemplate()">Create Template →</button>
+        </div>
+    </div>
+
+
+    <div class="modal-bg" *ngIf="previewTemplate">
+        <div class="modal preview-modal">
+            <button class="close" (click)="closePreview()">✕</button>
+            <img [src]="previewTemplate.img">
+            <h2>{{ previewTemplate.name }}</h2>
+            <p class="preview-meta">{{ previewTemplate.category }} • ₹{{ previewTemplate.price }} • {{
+                previewTemplate.sales }} sales • ❤️ {{ previewTemplate.likes }} likes</p>
+            <p class="preview-desc">This template is {{ previewTemplate.status }} and {{ previewTemplate.isHot ? 'is
+                trending HOT 🔥' : 'is looking beautiful ✨' }}. Customers love this design!</p>
+            <div class="preview-btns">
+                <button class="edit-preview">✏️ Edit</button>
+                <button class="hide-preview" (click)="toggleStatus(previewTemplate); closePreview()">{{
+                    previewTemplate.status === 'Active' ? '🙈 Hide' : '👁️ Show' }}</button>
+            </div>
+        </div>
+    </div>
+
+</div>

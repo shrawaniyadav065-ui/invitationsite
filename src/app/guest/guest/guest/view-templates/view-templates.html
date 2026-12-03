@@ -1,0 +1,43 @@
+<div class="page">
+
+
+    <div class="header-banner">
+        <div class="header-left">
+            <span class="top-pill">✦ 120+ CURATED DESIGNS ✦</span>
+            <h1>Find The One<br><span>That Feels Like You.</span></h1>
+            <p>Every template is handpicked. Just scroll, feel, and pick your favourite.</p>
+            <div class="header-stats">
+                <div><b>120+</b><small>Templates</small></div>
+                <div><b>4.9 ★</b><small>Loved By Users</small></div>
+                <div><b>Free</b><small>First Design</small></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=80">
+            <div class="float-card">
+                <span>♡</span>
+                <div><b>Royal Wedding</b><small>Most Loved This Week</small></div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="section-head">
+        <h2>All Templates</h2>
+        <span>12 Designs</span>
+    </div>
+
+    <div class="masonry">
+        <div class="card" *ngFor="let t of templates; let i = index">
+            <img [src]="t.image" [alt]="t.name">
+            <div class="overlay"></div>
+            <span class="num">0{{i + 1}}</span>
+
+            <div class="bottom">
+                <h3>{{t.name}}</h3>
+                <div class="arrow">→</div>
+            </div>
+        </div>
+    </div>
+
+</div>

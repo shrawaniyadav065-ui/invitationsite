@@ -1,0 +1,184 @@
+<div class="dark-generate">
+
+    <!-- HEADER -->
+    <div class="top-header">
+        <div>
+            <p class="breadcrumb">Admin / Reports / Generate</p>
+            <h1>✨ Generate Reports</h1>
+            <p class="sub">Create beautiful reports in 3 easy steps!</p>
+        </div>
+        <button class="back-btn" onclick="history.back()">← Back to Reports</button>
+    </div>
+
+    <!-- STEPS PROGRESS -->
+    <div class="steps">
+        <div class="step" [class.active]="currentStep >= 1" [class.done]="currentStep > 1" (click)="currentStep=1">
+            <span>1</span>
+            <div><b>Choose Type</b>
+                <p>What report?</p>
+            </div>
+        </div>
+        <div class="step-line" [class.done]="currentStep > 1"></div>
+        <div class="step" [class.active]="currentStep >= 2" [class.done]="currentStep > 2" (click)="currentStep=2">
+            <span>2</span>
+            <div><b>Filters</b>
+                <p>Date & category</p>
+            </div>
+        </div>
+        <div class="step-line" [class.done]="currentStep > 2"></div>
+        <div class="step" [class.active]="currentStep >= 3" (click)="currentStep=3">
+            <span>3</span>
+            <div><b>Format</b>
+                <p>PDF / Excel</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-grid">
+
+        <!-- LEFT - WIZARD -->
+        <div class="wizard">
+
+            <!-- STEP 1 -->
+            <div *ngIf="currentStep===1">
+                <h2>1. What kind of report do you want?</h2>
+                <p class="step-sub">Select one report type</p>
+                <div class="type-grid">
+                    <div class="type-card" *ngFor="let t of reportTypes" [class.selected]="t.selected"
+                        (click)="selectType(t)">
+                        <span class="check" *ngIf="t.selected">✓</span>
+                        <span class="type-icon" [style.background]="t.color + '22'" [style.color]="t.color">{{ t.icon
+                            }}</span>
+                        <b>{{ t.title }}</b>
+                        <p>{{ t.desc }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div *ngIf="currentStep===2">
+                <h2>2. Filter Your Data</h2>
+                <p class="step-sub">Choose date, category & status</p>
+
+                <label>Date Range 📅</label>
+                <div class="pill-row">
+                    <button *ngFor="let d of dateRanges" [class.active]="dateRange===d" (click)="dateRange=d">{{ d
+                        }}</button>
+                </div>
+
+                <div class="two-inputs">
+                    <div><label>Category</label><select [(ngModel)]="selectedCategory">
+                            <option *ngFor="let c of categories">{{ c }}</option>
+                        </select></div>
+                    <div><label>Status</label><select [(ngModel)]="selectedStatus">
+                            <option *ngFor="let s of statuses">{{ s }}</option>
+                        </select></div>
+                </div>
+
+                <div class="preview-data">
+                    <p>📊 Preview: <b>{{ selectedType.title }}</b> for <b>{{ dateRange }}</b></p>
+                    <p>Category: {{ selectedCategory }} • Status: {{ selectedStatus }}</p>
+                </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div *ngIf="currentStep===3">
+                <h2>3. Choose Format & Columns</h2>
+                <p class="step-sub">How do you want your report?</p>
+
+                <label>File Format</label>
+                <div class="format-grid">
+                    <div class="format-card" *ngFor="let f of formats" [class.selected]="format===f.id"
+                        (click)="format=f.id">
+                        <span>{{ f.icon }}</span><b>{{ f.id }}</b>
+                        <p>{{ f.desc }}</p>
+                    </div>
+                </div>
+
+                <label>Select Columns ({{ selectedColumnsCount }} selected)</label>
+                <div class="columns-grid">
+                    <label class="col-item" *ngFor="let c of columns">
+                        <input type="checkbox" [(ngModel)]="c.checked">
+                        <span>{{ c.name }}</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- NAV BUTTONS -->
+            <div class="wizard-btns">
+                <button class="prev" *ngIf="currentStep>1" (click)="prevStep()">← Previous</button>
+                <button class="next" *ngIf="currentStep<3" (click)="nextStep()">Next Step →</button>
+                <button class="generate" *ngIf="currentStep===3" (click)="generateReport()" [disabled]="isGenerating">
+                    {{ isGenerating ? '⏳ Generating...' : '✨ Generate Report' }}
+                </button>
+            </div>
+
+            <!-- GENERATING -->
+            <div class="generating" *ngIf="isGenerating">
+                <div class="spinner"></div>
+                <b>Generating your report...</b>
+                <p>Collecting {{ selectedType.title }} data for {{ dateRange }}...</p>
+            </div>
+
+            <!-- SUCCESS -->
+            <div class="success-box" *ngIf="isGenerated">
+                <span>🎉</span>
+                <h3>Report Generated Successfully!</h3>
+                <p>{{ selectedType.title }} • {{ dateRange }} • {{ format }} • {{ selectedColumnsCount }} columns</p>
+                <div class="success-btns">
+                    <button class="down" (click)="downloadReport(recentReports[0])">⬇️ Download Now</button>
+                    <button class="again" (click)="resetAll()">+ Create Another</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT - LIVE PREVIEW -->
+        <div class="preview-card">
+            <div class="preview-head">
+                <h3>👁️ Live Preview</h3><span class="live-dot">● LIVE</span>
+            </div>
+            <div class="preview-doc">
+                <div class="doc-header" [style.background]="selectedType.color">
+                    <span>{{ selectedType.icon }}</span>
+                    <div><b>{{ selectedType.title }}</b>
+                        <p>InviteKaro • {{ dateRange }}</p>
+                    </div>
+                </div>
+                <div class="doc-body">
+                    <div class="doc-stat">
+                        <div><span>💰 Revenue</span><b>₹48,500</b></div>
+                        <div><span>🛍️ Orders</span><b>128</b></div>
+                        <div><span>👥 Users</span><b>245</b></div>
+                    </div>
+                    <div class="doc-row"><span>Category</span><b>{{ selectedCategory }}</b></div>
+                    <div class="doc-row"><span>Status</span><b>{{ selectedStatus }}</b></div>
+                    <div class="doc-row"><span>Format</span><b>{{ format }}</b></div>
+                    <div class="doc-row"><span>Columns</span><b>{{ selectedColumnsCount }} selected</b></div>
+                    <div class="doc-chart">
+                        <div class="mini-bar" style="height: 40%"></div>
+                        <div class="mini-bar" style="height: 65%"></div>
+                        <div class="mini-bar" style="height: 50%"></div>
+                        <div class="mini-bar" style="height: 85%"></div>
+                        <div class="mini-bar" style="height: 100%"></div>
+                    </div>
+                    <p class="doc-footer">Generated on 01 Dec 2026 • InviteKaro Admin</p>
+                </div>
+            </div>
+
+            <!-- RECENT -->
+            <h3 class="recent-title">🕒 Recent Reports</h3>
+            <div class="recent-list">
+                <div class="recent-item" *ngFor="let r of recentReports">
+                    <span class="recent-icon" [style.background]="r.color + '22'" [style.color]="r.color">{{ r.icon
+                        }}</span>
+                    <div><b>{{ r.title }}</b>
+                        <p>{{ r.date }} • {{ r.format }} • {{ r.size }}</p>
+                    </div>
+                    <button (click)="downloadReport(r)">⬇️</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

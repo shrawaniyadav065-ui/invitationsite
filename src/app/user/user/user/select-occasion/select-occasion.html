@@ -1,0 +1,70 @@
+<div class="create-page">
+    <div class="top-head">
+        <h1>Create Invitation 💌</h1>
+        <p>Step 1 - Choose your occasion, Step 2 - Fill details, Done!</p>
+    </div>
+
+    <div class="create-grid">
+
+        <div class="form-card">
+
+
+            <div class="occasion-section">
+                <div class="section-title">
+                    <h3>✨ Select Occasion</h3>
+                    <span>{{ selectedOccasion }} Selected</span>
+                </div>
+                <p class="section-sub">What are you celebrating? Tap one 👇</p>
+
+                <div class="occasion-grid">
+                    <div class="occasion-card" *ngFor="let o of occasions" [class.active]="selectedOccasion === o.name"
+                        [style.background]="selectedOccasion === o.name ? o.bg : '#fff'" (click)="selectOccasion(o)">
+
+                        <div class="check-badge" *ngIf="selectedOccasion === o.name">✓</div>
+                        <div class="occ-emoji">{{ o.emoji }}</div>
+                        <b [style.color]="selectedOccasion === o.name ? 'white' : '#2b121a'">{{ o.name }}</b>
+                        <small [style.color]="selectedOccasion === o.name ? 'rgba(255,255,255,0.9)' : '#888'">{{ o.hint
+                            }}</small>
+                        <span class="occ-tag" *ngIf="selectedOccasion === o.name">{{ o.tag }}</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <label>Invitation Title</label>
+            <input [(ngModel)]="title">
+
+            <label>Names</label>
+            <input [(ngModel)]="names">
+
+            <div class="row">
+                <div><label>Date</label><input type="date" [(ngModel)]="date"></div>
+                <div><label>Venue</label><input [(ngModel)]="venue"></div>
+            </div>
+
+            <label>Message</label>
+            <textarea [(ngModel)]="message" rows="3"></textarea>
+
+            <div class="btn-row">
+                <button class="btn-save" (click)="onSave()">💾 Save Design</button>
+                <button class="btn-download" (click)="onDownload()">⬇️ Download</button>
+            </div>
+        </div>
+
+
+        <div class="preview-card">
+            <h3>Live Preview 👁️ - {{ selectedOccasion }}</h3>
+            <div class="preview-design" [style.background]="currentOccasion.bg">
+                <div class="p-emoji">{{ currentOccasion.emoji }}</div>
+                <div class="p-tag">{{ currentOccasion.tag }}</div>
+                <div class="p-title">{{ title }}</div>
+                <div class="p-names">{{ names }}</div>
+                <div class="p-line"></div>
+                <p>{{ message }}</p>
+                <p><b>📅 {{ date }} | 📍 {{ venue }}</b></p>
+                <span class="p-cat">{{ selectedOccasion }}</span>
+            </div>
+            <p class="preview-note">👆 Occasion badalala ki preview pan lagech badalto!</p>
+        </div>
+    </div>
+</div>

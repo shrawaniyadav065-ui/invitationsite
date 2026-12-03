@@ -1,0 +1,80 @@
+<div class="details-page">
+    <p class="back" routerLink="/search-templates">← Back to Templates</p>
+
+    <div class="main-box">
+
+        <div class="left">
+            <div class="main-img">
+                <img [src]="selected.image">
+                <span class="tag">{{selected.tag}}</span>
+                <span class="discount" *ngIf="selected.price > 0">50% OFF</span>
+                <span class="discount" *ngIf="selected.price === 0">FREE</span>
+            </div>
+            <div class="thumbs">
+                <img *ngFor="let g of gallery" [src]="g.image" (click)="selectImage(g)" [class.active]="selected === g">
+            </div>
+            <p class="hint">👆 Click any image to see its details</p>
+        </div>
+
+
+        <div class="right">
+            <span class="cat-label">💒 {{selected.category}}</span>
+            <h1>{{selected.title}}</h1>
+            <div class="stars">⭐⭐⭐⭐⭐ <b>{{selected.rating}}</b> ({{selected.reviews}})</div>
+
+            <div class="price-row">
+                <h2>
+                    <span *ngIf="selected.price === 0">FREE</span>
+                    <span *ngIf="selected.price > 0">₹{{selected.price}} <s>₹{{selected.oldPrice}}</s></span>
+                </h2>
+                <span class="free-badge">First One FREE</span>
+            </div>
+
+            <p class="desc">{{selected.desc}}</p>
+
+            <div class="info-box">
+                <p><b>Style:</b> {{selected.style}}</p>
+                <p><b>Language:</b> {{selected.language}}</p>
+                <p><b>Category:</b> {{selected.category}}</p>
+            </div>
+
+            <div class="options">
+                <p><b>Language:</b></p>
+                <div class="pills"><span [class.active]="selected.language === 'Marathi'">Marathi</span><span
+                        [class.active]="selected.language === 'English'">English</span><span
+                        [class.active]="selected.language === 'Hindi'">Hindi</span></div>
+                <p><b>Style:</b></p>
+                <div class="pills"><span [class.active]="selected.style === 'Traditional'">Traditional</span><span
+                        [class.active]="selected.style === 'Modern'">Modern</span><span
+                        [class.active]="selected.style === 'Royal'">Royal</span></div>
+            </div>
+
+            <button class="btn-primary" routerLink="/custom-invitation">✨ Customize This Template</button>
+            <button class="btn-secondary">❤️ Add To Wishlist</button>
+
+            <div class="trust">
+                <span>✔️ Instant Download</span>
+                <span>✔️ Secure Payment</span>
+                <span>✔️ 24/7 Support</span>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="sec-title">Why You Will Love This? 💖</h2>
+    <div class="features">
+        <div class="f-card" *ngFor="let f of features">
+            <div class="f-icon">{{f.icon}}</div>
+            <h3>{{f.title}}</h3>
+            <p>{{f.desc}}</p>
+        </div>
+    </div>
+
+    <h2 class="sec-title">You May Also Like ✨</h2>
+    <div class="related">
+        <div class="r-card" *ngFor="let r of related">
+            <img [src]="r.image">
+            <h3>{{r.name}}</h3>
+            <p>{{r.price}} • <button>View →</button></p>
+        </div>
+    </div>
+</div>

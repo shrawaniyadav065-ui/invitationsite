@@ -1,0 +1,155 @@
+<div class="edit-page">
+    <div class="top-head">
+        <div>
+            <h1>Edit Invitation Text ✏️</h1>
+            <p>Text var click kara - lagech edit kara!</p>
+        </div>
+        <button class="btn-back" routerLink="/user/create-invitation">← Back To Create</button>
+    </div>
+
+    <div class="edit-grid">
+
+        <div class="editor-card">
+            <h3>📝 Choose Text To Edit</h3>
+            <div class="field-list">
+                <button *ngFor="let f of fields" class="field-btn" [class.active]="selectedField === f.key"
+                    (click)="selectField(f.key)">
+                    <span class="field-icon">{{ f.icon }}</span>
+                    <span class="field-label">{{ f.label }}</span>
+                    <span class="field-arrow">→</span>
+                </button>
+            </div>
+
+
+            <div class="toolbar-box">
+                <div class="toolbar-top">
+                    <span class="editing-label">Editing: <b>{{ current.value | slice:0:25 }}...</b></span>
+                    <span class="size-badge">{{ current.size }}px</span>
+                </div>
+
+                <label>✍️ Your Text</label>
+                <textarea [(ngModel)]="current.value" rows="2" class="main-input"></textarea>
+
+
+                <label>Style</label>
+                <div class="style-row">
+                    <button class="style-btn" [class.active]="current.bold" (click)="toggleBold()"><b>B</b>
+                        Bold</button>
+                    <button class="style-btn" [class.active]="current.italic" (click)="toggleItalic()"><i>I</i>
+                        Italic</button>
+                    <button class="style-btn" [class.active]="current.align === 'left'" (click)="changeAlign('left')">⬅️
+                        Left</button>
+                    <button class="style-btn" [class.active]="current.align === 'center'"
+                        (click)="changeAlign('center')">↔️ Center</button>
+                    <button class="style-btn" [class.active]="current.align === 'right'"
+                        (click)="changeAlign('right')">➡️ Right</button>
+                </div>
+
+
+                <label>Text Size - {{ current.size }}px</label>
+                <input type="range" min="10" max="45" [(ngModel)]="current.size" class="slider">
+
+                <div class="size-quick">
+                    <button (click)="changeSize(12)">Small</button>
+                    <button (click)="changeSize(18)">Medium</button>
+                    <button (click)="changeSize(28)">Large</button>
+                    <button (click)="changeSize(38)">Extra Large</button>
+                </div>
+
+
+                <label>Text Color</label>
+                <div class="color-row">
+                    <button *ngFor="let c of colors" class="color-dot" [style.background]="c"
+                        [class.active]="current.color === c" (click)="changeColor(c)"></button>
+                    <input type="color" [(ngModel)]="current.color" class="color-picker">
+                </div>
+
+
+                <label>Font Style</label>
+                <div class="font-row">
+                    <button *ngFor="let f of fonts" class="font-btn" [class.active]="current.font === f.value"
+                        (click)="changeFont(f.value)" [style.font-family]="f.value">{{ f.name }}</button>
+                </div>
+
+                <div class="action-row">
+                    <button class="btn-save" (click)="onSave()">💾 Save Text</button>
+                    <button class="btn-reset" (click)="resetAll()">↺ Reset</button>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="preview-side">
+            <div class="preview-card">
+                <div class="preview-head">
+                    <h3>Live Preview 👁️</h3><span class="live-dot">● LIVE</span>
+                </div>
+                <p class="preview-hint">👇 Preview madhlya kuthlyahi text var click kara, to edit hoil!</p>
+
+                <div class="invitation-preview">
+                    <div class="inv-top" (click)="selectField('topText')" [class.selected]="selectedField === 'topText'"
+                        [style.font-size.px]="texts.topText.size"
+                        [style.font-weight]="texts.topText.bold ? '800' : '400'"
+                        [style.font-style]="texts.topText.italic ? 'italic' : 'normal'"
+                        [style.color]="texts.topText.color" [style.text-align]="texts.topText.align"
+                        [style.font-family]="texts.topText.font">
+                        {{ texts.topText.value }}
+                    </div>
+
+                    <div class="inv-emoji">🎂</div>
+
+                    <div class="inv-field" (click)="selectField('title')" [class.selected]="selectedField === 'title'"
+                        [style.font-size.px]="texts.title.size" [style.font-weight]="texts.title.bold ? '800' : '400'"
+                        [style.font-style]="texts.title.italic ? 'italic' : 'normal'" [style.color]="texts.title.color"
+                        [style.text-align]="texts.title.align" [style.font-family]="texts.title.font">
+                        {{ texts.title.value }}
+                    </div>
+
+                    <div class="inv-field" (click)="selectField('names')" [class.selected]="selectedField === 'names'"
+                        [style.font-size.px]="texts.names.size" [style.font-weight]="texts.names.bold ? '800' : '400'"
+                        [style.font-style]="texts.names.italic ? 'italic' : 'normal'" [style.color]="texts.names.color"
+                        [style.text-align]="texts.names.align" [style.font-family]="texts.names.font">
+                        {{ texts.names.value }}
+                    </div>
+
+                    <div class="inv-line"></div>
+
+                    <div class="inv-field small" (click)="selectField('message')"
+                        [class.selected]="selectedField === 'message'" [style.font-size.px]="texts.message.size"
+                        [style.font-weight]="texts.message.bold ? '800' : '400'"
+                        [style.font-style]="texts.message.italic ? 'italic' : 'normal'"
+                        [style.color]="texts.message.color" [style.text-align]="texts.message.align"
+                        [style.font-family]="texts.message.font">
+                        {{ texts.message.value }}
+                    </div>
+
+                    <div class="inv-field small" (click)="selectField('date')"
+                        [class.selected]="selectedField === 'date'" [style.font-size.px]="texts.date.size"
+                        [style.font-weight]="texts.date.bold ? '800' : '400'"
+                        [style.font-style]="texts.date.italic ? 'italic' : 'normal'" [style.color]="texts.date.color"
+                        [style.text-align]="texts.date.align" [style.font-family]="texts.date.font">
+                        📅 {{ texts.date.value }}
+                    </div>
+
+                    <div class="inv-field small" (click)="selectField('venue')"
+                        [class.selected]="selectedField === 'venue'" [style.font-size.px]="texts.venue.size"
+                        [style.font-weight]="texts.venue.bold ? '800' : '400'"
+                        [style.font-style]="texts.venue.italic ? 'italic' : 'normal'" [style.color]="texts.venue.color"
+                        [style.text-align]="texts.venue.align" [style.font-family]="texts.venue.font">
+                        📍 {{ texts.venue.value }}
+                    </div>
+
+                    <div class="inv-field small" (click)="selectField('host')"
+                        [class.selected]="selectedField === 'host'" [style.font-size.px]="texts.host.size"
+                        [style.font-weight]="texts.host.bold ? '800' : '400'"
+                        [style.font-style]="texts.host.italic ? 'italic' : 'normal'" [style.color]="texts.host.color"
+                        [style.text-align]="texts.host.align" [style.font-family]="texts.host.font">
+                        {{ texts.host.value }}
+                    </div>
+                </div>
+
+                <button class="btn-download full" (click)="onDownload()">⬇️ Download Invitation</button>
+            </div>
+        </div>
+    </div>
+</div>

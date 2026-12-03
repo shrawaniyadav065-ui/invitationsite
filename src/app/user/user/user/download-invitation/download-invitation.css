@@ -1,0 +1,516 @@
+.download-page {
+    background: #fff8f2;
+    min-height: 100vh;
+    padding: 25px 6% 50px;
+}
+
+.download-page h1 {
+    margin: 0;
+    color: #2b121a;
+    font-size: 28px;
+}
+
+.download-page p {
+    color: #888;
+    font-size: 13px;
+    margin: 5px 0 0;
+}
+
+.success-toast {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    background: #16a34a;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+}
+
+.download-grid {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 22px;
+    margin-top: 20px;
+    align-items: start;
+}
+
+.options-card,
+.preview-card {
+    background: white;
+    padding: 25px;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.options-card h3 {
+    margin: 20px 0 12px;
+    color: #2b121a;
+    font-size: 16px;
+}
+
+.options-card h3:first-child {
+    margin-top: 0;
+}
+
+.format-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.format-card {
+    position: relative;
+    border: 2px solid #f1f1f1;
+    border-radius: 16px;
+    padding: 16px 10px;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    transition: 0.25s;
+}
+
+.format-card:hover {
+    transform: translateY(-3px);
+}
+
+.format-card.active {
+    border-color: #7a1020;
+    background: #fdf2f0;
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(122, 16, 32, 0.15);
+}
+
+.format-check {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    background: #7a1020;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.format-icon {
+    font-size: 36px;
+}
+
+.format-card b {
+    font-size: 15px;
+    color: #2b121a;
+}
+
+.format-card small {
+    font-size: 11px;
+    color: #888;
+}
+
+.best-tag {
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 20px;
+    margin-top: 4px;
+}
+
+.size-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.size-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 2px solid #f1f1f1;
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.size-row:hover {
+    border-color: #e8b8c0;
+}
+
+.size-row.active {
+    border-color: #7a1020;
+    background: #fdf2f0;
+}
+
+.size-icon {
+    font-size: 26px;
+}
+
+.size-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.size-info b {
+    font-size: 14px;
+    color: #2b121a;
+}
+
+.size-info small {
+    font-size: 11px;
+    color: #888;
+}
+
+.size-preview {
+    background: linear-gradient(135deg, #7a1020, #ff6b8a);
+    border-radius: 4px;
+}
+
+.radio {
+    font-size: 20px;
+    color: #7a1020;
+    font-weight: 800;
+}
+
+.quality-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.quality-row button {
+    background: #fff8f2;
+    border: 2px solid #f1f1f1;
+    border-radius: 14px;
+    padding: 12px 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    align-items: center;
+}
+
+.quality-row button.active {
+    border-color: #7a1020;
+    background: #fdf2f0;
+}
+
+.quality-row button b {
+    color: #2b121a;
+    font-size: 14px;
+}
+
+.quality-row button small {
+    color: #888;
+    font-size: 11px;
+}
+
+.watermark-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff8f2;
+    padding: 12px 14px;
+    border-radius: 14px;
+    margin-top: 15px;
+}
+
+.switch-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2b121a;
+    cursor: pointer;
+}
+
+.switch-label input {
+    display: none;
+}
+
+.switch {
+    width: 44px;
+    height: 24px;
+    background: #ddd;
+    border-radius: 20px;
+    position: relative;
+    transition: 0.25s;
+    display: inline-block;
+}
+
+.switch::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.25s;
+}
+
+.switch-label input:checked+.switch {
+    background: #7a1020;
+}
+
+.switch-label input:checked+.switch::after {
+    left: 23px;
+}
+
+.pro-tag {
+    background: linear-gradient(135deg, #f59e0b, #facc15);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.file-info {
+    background: #f9fafb;
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.file-info div {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.file-info div span {
+    color: #888;
+}
+
+.file-info div b {
+    color: #2b121a;
+}
+
+.download-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #7a1020, #c46a6a);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 25px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 18px;
+    font-size: 15px;
+}
+
+.download-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #f1f1f1;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #7a1020, #ff6b8a);
+    transition: 0.2s;
+}
+
+.share-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.share-row button {
+    flex: 1;
+    padding: 11px 6px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 800;
+    border: none;
+}
+
+.share-whatsapp {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.share-insta {
+    background: #fce7f3;
+    color: #db2777;
+}
+
+.share-link {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.preview-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.preview-head h3 {
+    margin: 0;
+    color: #2b121a;
+}
+
+.format-badge {
+    background: #7a1020;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.invitation-preview {
+    background: linear-gradient(180deg, #f3e8ff, #d8b4fe);
+    border-radius: 20px;
+    padding: 30px 22px;
+    text-align: center;
+    color: white;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.invitation-preview.square {
+    min-height: 380px;
+    padding: 25px 20px;
+}
+
+.invitation-preview.print {
+    min-height: 540px;
+    padding: 35px 18px;
+}
+
+.inv-top {
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 800;
+    opacity: 0.9;
+}
+
+.inv-emoji {
+    font-size: 65px;
+}
+
+.inv-title {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.inv-names {
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.inv-line {
+    width: 60px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.8);
+    margin: 4px auto;
+}
+
+.inv-msg {
+    font-size: 13px;
+    font-style: italic;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.inv-details {
+    font-size: 12px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.inv-footer {
+    margin-top: 12px;
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+.inv-footer.premium {
+    opacity: 1;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+.preview-note {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin: 12px 0 0;
+}
+
+.preview-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.preview-actions button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 25px;
+    font-weight: 800;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-edit {
+    background: white;
+    color: #7a1020;
+    border: 1.5px solid #e8b8c0 !important;
+}
+
+.btn-download-small {
+    background: #2b121a;
+    color: white;
+}
+
+@media (max-width: 900px) {
+    .download-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .format-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}

@@ -1,0 +1,79 @@
+<div class="logout-game">
+
+
+    <div class="bye-screen" *ngIf="isLoggedOut">
+        <div class="bye-card">
+            <span class="big-emoji">👋</span>
+            <h1>Bye Bye! See You Soon!</h1>
+            <p>Thanks for using InviteKaro! 💖</p>
+            <div class="loading-bar">
+                <div class="loading-fill"></div>
+            </div>
+            <p class="redirect">Redirecting to Login...</p>
+        </div>
+    </div>
+
+
+    <div class="logout-card" *ngIf="!isLoggedOut">
+
+        <!-- TOP -->
+        <div class="top-emoji">👋</div>
+        <h1>Logout?</h1>
+        <p class="message">{{ message }}</p>
+
+
+        <div class="score-board">
+            <div><span>❤️</span><b>{{ heartsCaught }} / {{ totalHearts }}</b>
+                <p>Hearts</p>
+            </div>
+            <div><span>🏆</span><b>{{ score }}</b>
+                <p>Score</p>
+            </div>
+            <div><span>🎯</span><b>{{ heartsCaught >= 3 ? 'Unlocked!' : 'Locked' }}</b>
+                <p>Logout</p>
+            </div>
+        </div>
+
+
+        <div class="heart-progress">
+            <span *ngFor="let i of [1,2,3]" [class.filled]="heartsCaught >= i">{{ heartsCaught >= i ? '❤️' : '🤍'
+                }}</span>
+        </div>
+
+
+        <div class="game-area" *ngIf="showGame">
+            <p class="game-title">🎮 Catch the Hearts! Bomb la touch nako karu! 💣</p>
+            <div class="hearts-zone">
+                <button *ngFor="let h of floatingHearts" class="float-heart" [class.caught]="h.caught"
+                    [class.bomb]="h.isBomb" [style.left.%]="h.left" [style.top.%]="h.top" (click)="catchHeart(h)">
+                    {{ h.caught ? '💥' : h.emoji }}
+                </button>
+            </div>
+            <button class="respawn" (click)="spawnHearts()">🔄 New Hearts</button>
+        </div>
+
+
+        <div class="mood-box" *ngIf="!showGame">
+            <p>Before you go... How are you feeling? 🥺</p>
+            <div class="moods">
+                <button *ngFor="let m of moods" [class.selected]="selectedMood===m" (click)="selectMood(m)">
+                    <span>{{ m.emoji }}</span><b>{{ m.label }}</b><small>{{ m.votes }} votes</small>
+                </button>
+            </div>
+        </div>
+
+
+        <div class="btns">
+            <button class="play-btn" *ngIf="!showGame && heartsCaught < 3" (click)="startGame()">🎮 Play Game to
+                Logout</button>
+            <button class="logout-btn" [class.unlocked]="heartsCaught >= 3" (click)="confirmLogout()">
+                {{ heartsCaught >= 3 ? '🚪 Logout Now →' : '🔒 Locked - Play Game First' }}
+            </button>
+            <button class="stay-btn" (click)="stayLoggedIn()">🥰 No, I Will Stay!</button>
+            <button class="cancel" (click)="cancelLogout()">Cancel</button>
+        </div>
+
+        <p class="fun-text">💡 Tip: Bomb la touch kela tar -1 Heart! Careful! 😂</p>
+
+    </div>
+</div>

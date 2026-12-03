@@ -1,0 +1,111 @@
+<div class="create-page">
+    <div class="top-head">
+        <div>
+            <h1>Create Invitation 💌</h1>
+            <p>Design your dream invitation in 3 easy steps!</p>
+        </div>
+        <div class="steps"><span class="step active">1 Occasion</span><span>→</span><span class="step active">2
+                Details</span><span>→</span><span class="step">3 Preview</span></div>
+    </div>
+
+    <div class="create-grid">
+
+        <div class="form-card">
+
+
+            <div class="section-box">
+                <div class="section-title">
+                    <h3>✨ Step 1 - Select Occasion</h3><span class="selected-badge">{{ selectedOccasion }}
+                        Selected</span>
+                </div>
+                <div class="occasion-grid">
+                    <div class="occasion-card" *ngFor="let o of occasions" [class.active]="selectedOccasion === o.name"
+                        (click)="selectOccasion(o)">
+                        <div class="check-badge" *ngIf="selectedOccasion === o.name">✓</div>
+                        <div class="occ-emoji">{{ o.emoji }}</div>
+                        <b>{{ o.name }}</b><small>{{ o.hint }}</small>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="section-box">
+                <h3>📝 Step 2 - Fill Details</h3>
+                <label>Invitation Title</label><input [(ngModel)]="title" placeholder="Ex: Shravani Birthday Party">
+                <label>Names</label><input [(ngModel)]="names" placeholder="Ex: Shravani Yadav">
+                <div class="row">
+                    <div><label>📅 Date</label><input type="date" [(ngModel)]="date"></div>
+                    <div><label>⏰ Time</label><input type="text" [(ngModel)]="time" placeholder="06:00 PM"></div>
+                </div>
+                <label>📍 Venue / Location</label><input [(ngModel)]="venue" placeholder="Satara, Maharashtra">
+                <label>💬 Message</label><textarea [(ngModel)]="message" rows="3"></textarea>
+                <label>👨‍👩‍👧 Hosted By</label><input [(ngModel)]="hostName">
+            </div>
+
+
+            <div class="section-box">
+                <h3>🎨 Step 3 - Choose Theme & Font</h3>
+                <label>Choose Design Theme</label>
+                <div class="theme-grid">
+                    <div class="theme-card" *ngFor="let t of themes; let i = index" [class.active]="selectedTheme === i"
+                        (click)="selectTheme(i)">
+                        <div class="theme-preview" [style.background]="t.bg">{{ t.emoji }}</div>
+                        <b>{{ t.name }}</b>
+                        <span *ngIf="selectedTheme === i" class="theme-check">✓ Selected</span>
+                    </div>
+                </div>
+                <label>Choose Font Style</label>
+                <div class="font-row">
+                    <button *ngFor="let f of fonts" class="font-btn" [class.active]="selectedFont === f.value"
+                        (click)="selectedFont = f.value" [style.font-family]="f.value">{{ f.name }}</button>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn-save" (click)="onSave()">💾 Save Design</button>
+                <button class="btn-download" (click)="onDownload()">⬇️ Download</button>
+                <button class="btn-share" (click)="onShare()">🔗 Share</button>
+                <button class="btn-reset" (click)="onReset()">↺ Reset</button>
+            </div>
+        </div>
+
+
+        <div class="preview-side">
+            <div class="preview-card">
+                <div class="preview-head">
+                    <h3>Live Preview 👁️</h3><span class="live-dot">● LIVE</span>
+                </div>
+                <div class="preview-design" [style.background]="currentTheme.bg" [style.font-family]="selectedFont">
+                    <div class="p-top">✦ INVITATION ✦</div>
+                    <div class="p-emoji">{{ currentOccasion.emoji }}</div>
+                    <div class="p-tag">{{ currentOccasion.tag }}</div>
+                    <div class="p-title">{{ title }}</div>
+                    <div class="p-names">{{ names }}</div>
+                    <div class="p-line"></div>
+                    <p class="p-msg">{{ message }}</p>
+                    <div class="p-details">
+                        <p>📅 {{ date }} &nbsp;|&nbsp; ⏰ {{ time }}</p>
+                        <p>📍 {{ venue }}</p>
+                    </div>
+                    <div class="p-host">{{ hostName }}</div>
+                    <span class="p-cat">{{ selectedOccasion }} • {{ currentTheme.name }}</span>
+                </div>
+                <p class="preview-note">👆 Left side la kahi pan badal - preview lagech badalel!</p>
+                <div class="preview-btns">
+                    <button class="btn-save full" (click)="onSave()">💾 Save This Design</button>
+                    <button class="btn-download full" (click)="onDownload()">⬇️ Download Invitation</button>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <h3>💡 Pro Tip</h3>
+                <p *ngIf="selectedOccasion === 'Birthday'">Birthday sathi <b>Mauve Dream</b> theme + <b>Fun</b> font
+                    best disto!</p>
+                <p *ngIf="selectedOccasion === 'Wedding'">Wedding sathi <b>Royal Red</b> theme + <b>Classic</b> font
+                    ekdam royal disto!</p>
+                <p *ngIf="selectedOccasion !== 'Birthday' && selectedOccasion !== 'Wedding'">Try different themes -
+                    preview madhe lagech bagh kasa distoy!</p>
+            </div>
+        </div>
+    </div>
+</div>

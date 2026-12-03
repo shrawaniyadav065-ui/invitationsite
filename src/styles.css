@@ -1,0 +1,8 @@
+* { font-family: 'Poppins', sans-serif; }
+.page { padding: 40px 8%; background: #fff8f2; min-height: 80vh; }
+h1 { text-align: center; font-size: 32px; color: #7a2e2e; }
+.card { background: white; border-radius: 18px; padding: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.08); transition: 0.3s; }
+.card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(0,0,0,0.15); }
+.btn { background: linear-gradient(45deg, #c46a6a, #8e3b3b); color: white; border: none; padding: 12px 25px; border-radius: 30px; cursor: pointer; font-weight: 600; }
+input, select, textarea { width: 100%; padding: 12px; border: 1px solid #e8c9c9; border-radius: 10px; margin: 8px 0; outline: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 30px; }

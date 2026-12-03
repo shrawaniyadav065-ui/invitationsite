@@ -1,0 +1,288 @@
+.create-page {
+    background: #fff8f2;
+    min-height: 100vh;
+    padding: 25px 6% 50px;
+}
+
+.top-head h1 {
+    color: #2b121a;
+    margin: 0;
+    font-size: 28px;
+}
+
+.top-head p {
+    color: #888;
+    font-size: 13px;
+    margin: 5px 0 0;
+}
+
+.create-grid {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 22px;
+    margin-top: 20px;
+    align-items: start;
+}
+
+.form-card,
+.preview-card {
+    background: white;
+    padding: 25px;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* ⭐ OCCASION - UNIQUE */
+.occasion-section {
+    background: #fff8f2;
+    padding: 18px;
+    border-radius: 18px;
+    border: 1.5px dashed #e8b8c0;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-title h3 {
+    margin: 0;
+    color: #2b121a;
+    font-size: 17px;
+}
+
+.section-title span {
+    background: #7a1020;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.section-sub {
+    color: #888;
+    font-size: 12px;
+    margin: 6px 0 15px;
+}
+
+.occasion-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.occasion-card {
+    position: relative;
+    background: white;
+    border: 2px solid #f1f1f1;
+    border-radius: 18px;
+    padding: 16px 8px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.25s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.occasion-card:hover {
+    transform: translateY(-4px);
+    border-color: #c46a6a;
+    box-shadow: 0 10px 20px rgba(122, 16, 32, 0.12);
+}
+
+.occasion-card.active {
+    border-color: transparent;
+    transform: scale(1.03);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+}
+
+.check-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    background: white;
+    color: #7a1020;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 13px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.occ-emoji {
+    font-size: 36px;
+}
+
+.occasion-card b {
+    font-size: 13px;
+}
+
+.occasion-card small {
+    font-size: 10px;
+}
+
+.occ-tag {
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    margin-top: 4px;
+}
+
+/* FORM */
+.form-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #555;
+    margin: 14px 0 6px;
+}
+
+.form-card input,
+.form-card textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #eee;
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.form-card input:focus,
+.form-card textarea:focus {
+    border-color: #c46a6a;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.btn-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.btn-save {
+    flex: 1;
+    background: linear-gradient(135deg, #7a1020, #c46a6a);
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 25px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.btn-download {
+    flex: 1;
+    background: white;
+    color: #7a1020;
+    border: 1.5px solid #e8b8c0;
+    padding: 13px;
+    border-radius: 25px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* PREVIEW */
+.preview-card h3 {
+    margin: 0 0 15px;
+    color: #2b121a;
+}
+
+.preview-design {
+    height: 520px;
+    border-radius: 20px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    box-sizing: border-box;
+    transition: 0.4s;
+}
+
+.p-emoji {
+    font-size: 75px;
+}
+
+.p-tag {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-top: 12px;
+}
+
+.p-title {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: 800;
+    margin-top: 12px;
+    line-height: 1.2;
+}
+
+.p-names {
+    font-size: 14px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.p-line {
+    width: 60px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.8);
+    margin: 15px 0;
+}
+
+.preview-design p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.p-cat {
+    background: white;
+    color: #7a1020;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.preview-note {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin: 12px 0 0;
+}
+
+@media (max-width: 900px) {
+    .create-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .occasion-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

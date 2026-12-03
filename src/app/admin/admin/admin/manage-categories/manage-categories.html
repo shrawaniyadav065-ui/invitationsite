@@ -1,0 +1,135 @@
+<div class="dark-categories">
+
+
+    <div class="top-header">
+        <div>
+            <p class="breadcrumb">Admin / Categories</p>
+            <h1>📂 Manage Categories</h1>
+            <p class="sub">Organize your shop by beautiful occasions!</p>
+        </div>
+        <div class="header-actions">
+            <input [(ngModel)]="searchText" placeholder="🔍 Search category...">
+            <button class="add-btn" (click)="openAdd()">+ New Category</button>
+        </div>
+    </div>
+
+
+    <div class="mini-stats">
+        <div><span>📂</span>
+            <div><b>{{ categories.length }}</b>
+                <p>Total Categories</p>
+            </div>
+        </div>
+        <div><span>🎨</span>
+            <div><b>{{ totalTemplates }}</b>
+                <p>Total Templates</p>
+            </div>
+        </div>
+        <div><span>🔥</span>
+            <div><b>{{ totalSales }}</b>
+                <p>Total Sales</p>
+            </div>
+        </div>
+        <div><span>👁️</span>
+            <div><b>{{ categories.length }}</b>
+                <p>Live Categories</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="category-grid">
+        <div class="category-card" *ngFor="let c of filteredCategories" [style.borderTop]="'4px solid ' + c.color">
+
+
+            <div class="card-top">
+                <div class="emoji-box" [style.background]="c.color + '22'" [style.color]="c.color">{{ c.emoji }}</div>
+                <span class="status" [class.hidden]="c.status==='Hidden'">{{ c.status === 'Active' ? '● Live' : '●
+                    Hidden' }}</span>
+            </div>
+
+            <div class="card-image">
+                <img [src]="c.img">
+                <span class="trending-badge" *ngIf="c.isTrending">🔥 Trending</span>
+                <span class="count-badge">{{ c.templates }} Templates</span>
+            </div>
+
+            <h3>{{ c.name }}</h3>
+            <p class="desc">{{ c.desc }}</p>
+
+
+            <div class="sales-row">
+                <span>🛍️ {{ c.sales }} sales</span>
+                <span>⭐ {{ c.templates }} designs</span>
+            </div>
+            <div class="progress">
+                <div class="fill" [style.width.%]="c.sales > 300 ? 100 : c.sales / 3" [style.background]="c.color">
+                </div>
+            </div>
+
+
+            <div class="actions">
+                <button class="edit" (click)="openEdit(c)">✏️ Edit</button>
+                <button class="trend" [class.active]="c.isTrending" (click)="toggleTrending(c)">🔥 {{ c.isTrending ?
+                    'Hot' : 'Make Hot' }}</button>
+                <button class="hide" (click)="toggleStatus(c)">{{ c.status === 'Active' ? '🙈' : '👁️' }}</button>
+                <button class="del" (click)="deleteCategory(c.id)">🗑️</button>
+            </div>
+
+        </div>
+
+
+        <div class="add-card" (click)="openAdd()">
+            <span class="plus">+</span>
+            <b>Add New Category</b>
+            <p>Create a new occasion ✨</p>
+        </div>
+    </div>
+
+
+    <div class="empty" *ngIf="filteredCategories.length===0">
+        <span>😢</span>
+        <h3>No Category Found!</h3>
+        <button (click)="openAdd()">+ Add Category</button>
+    </div>
+
+
+    <div class="modal-bg" *ngIf="showAddModal">
+        <div class="modal">
+            <button class="close" (click)="closeModal()">✕</button>
+            <div class="modal-emoji" [style.background]="formColor + '22'" [style.color]="formColor">{{ formEmoji }}
+            </div>
+            <h2>{{ editingCategory ? '✏️ Edit Category' : '✨ New Category' }}</h2>
+            <p>Make it cute and attractive!</p>
+
+            <label>Category Name</label>
+            <input [(ngModel)]="formName" placeholder="Ex: Anniversary">
+
+            <label>Pick Emoji</label>
+            <div class="emoji-picker">
+                <button *ngFor="let e of emojiOptions" [class.active]="formEmoji===e" (click)="formEmoji=e">{{ e
+                    }}</button>
+            </div>
+
+            <label>Pick Color Theme</label>
+            <div class="color-picker">
+                <button *ngFor="let col of colorOptions" [style.background]="col" [class.active]="formColor===col"
+                    (click)="formColor=col"></button>
+            </div>
+
+            <label>Description</label>
+            <input [(ngModel)]="formDesc" placeholder="Ex: Beautiful cards for...">
+
+            <div class="preview-mini" [style.borderColor]="formColor">
+                <span [style.background]="formColor + '22'">{{ formEmoji }}</span>
+                <div><b>{{ formName || 'Your Category' }}</b>
+                    <p>{{ formDesc || 'Your description here...' }}</p>
+                </div>
+            </div>
+
+            <button class="save-btn" (click)="saveCategory()">{{ editingCategory ? 'Update Category →' : 'Create
+                Category →' }}</button>
+        </div>
+    </div>
+
+</div>

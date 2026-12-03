@@ -1,0 +1,70 @@
+<div class="about-page">
+    <div class="hero">
+        <span class="badge">Our Story - Since 2024</span>
+        <h1>Every Celebration <br> <span>Deserves A Beautiful Start</span></h1>
+        <p>Wedding, Birthday or Housewarming - invitation is the first impression. And we make it beautiful.</p>
+        <div class="hero-btns">
+            <button class="btn-dark" routerLink="/search-templates">Explore Templates</button>
+            <button class="btn-light" routerLink="/custom-invitation">Create Yours Free</button>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat" *ngFor="let s of stats">
+            <h2>{{s.number}}</h2>
+            <p>{{s.label}}</p>
+        </div>
+    </div>
+
+    <div class="story-box">
+        <div class="story-img">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800">
+            <div class="story-badge">Made in Satara, Maharashtra</div>
+        </div>
+        <div class="story-text">
+            <span>WHO WE ARE</span>
+            <h2>Who Are We?</h2>
+            <p><b>InviteKaro</b> is an idea from a Marathi person. We saw that to make a beautiful invitation, people
+                had to go to a designer, spend 2000-5000 rupees and wait 3-4 days.</p>
+            <p>So we built this website - where you can create a royal invitation in <b>2 minutes</b>, from your mobile,
+                for just <b>Free / Rs.99</b>.</p>
+            <ul>
+                <li>Marathi, Hindi, English - 3 Languages</li>
+                <li>Direct Share on WhatsApp</li>
+                <li>HD Quality for Print</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2 class="sec-title">What Is On Our Website?</h2>
+    <div class="pages-grid">
+        <div class="page-card" *ngFor="let p of pages">
+            <div class="p-icon">{{p.icon}}</div>
+            <h3>{{p.name}}</h3>
+            <p>{{p.desc}}</p>
+        </div>
+    </div>
+
+    <h2 class="sec-title">Our Journey</h2>
+    <div class="journey">
+        <div class="j-card" *ngFor="let j of journey">
+            <span class="year">{{j.year}}</span>
+            <h3>{{j.title}}</h3>
+            <p>{{j.desc}}</p>
+        </div>
+    </div>
+
+    <div class="values">
+        <div class="v-card" *ngFor="let v of values">
+            <div class="v-icon">{{v.icon}}</div>
+            <h3>{{v.title}}</h3>
+            <p>{{v.desc}}</p>
+        </div>
+    </div>
+
+    <div class="cta">
+        <h2>When Is Your Next Function?</h2>
+        <p>Let us create your first beautiful invitation now!</p>
+        <button class="btn-yellow" routerLink="/search-templates">Start Creating Now</button>
+    </div>
+</div>

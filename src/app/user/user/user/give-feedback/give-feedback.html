@@ -1,0 +1,97 @@
+<div class="page-wrap">
+
+  <!-- TOP -->
+  <h1>Your Feedback, <span>Your Feedback.</span></h1>
+  <p class="top-sub">How did you like our design? Give us 10 seconds and tell us!</p>
+
+  <div class="stats">
+    <div><b>4.9 ★</b><span>Avg Rating</span></div>
+    <div><b>2.4k+</b><span>Happy Users</span></div>
+    <div><b>98%</b><span>Loved It</span></div>
+  </div>
+
+  <div class="main-grid">
+
+    <!-- LEFT FORM -->
+    <div class="left">
+      <div class="card">
+        <h2>♥ Share Your Love ♥</h2>
+        <p class="card-sub">Your words help other people to choose best invitation.</p>
+
+        <label>Your Name *</label>
+        <input [(ngModel)]="name" placeholder="Ex. Shravani" />
+
+        <label>Design For Which Occasion?</label>
+        <div class="chips">
+          <button type="button" *ngFor="let o of occasions" class="chip"
+            [class.selected]="occasion === o" (click)="occasion = o">{{ o }}</button>
+        </div>
+
+        <label>How Did You Feel? Select Mood</label>
+        <div class="moods">
+          <button type="button" *ngFor="let m of moods" class="mood-btn"
+            [class.selected]="mood === m.name" (click)="mood = m.name">
+            <span>{{ m.emoji }}</span><small>{{ m.name }}</small>
+          </button>
+        </div>
+
+        <label>Give Rating ★</label>
+        <div class="stars">
+          <span *ngFor="let s of [1,2,3,4,5]" (click)="setRating(s)"
+            [class.filled]="s <= rating">★</span>
+          <b>{{ rating }} / 5</b>
+        </div>
+
+        <label>Your Message *</label>
+        <textarea [(ngModel)]="message" placeholder="I loved the design because..."></textarea>
+
+        <button (click)="sendFeedback()" class="send-btn">Send Feedback →</button>
+        <p class="msg">{{ msg }}</p>
+      </div>
+
+      <!-- WHAT PEOPLE SAY -->
+      <h2 class="section-title">What People Say?</h2>
+      <div class="review-card">
+        <b>Shravani</b> <span class="stars-small">★★★★★</span>
+        <p>"The invitation was so beautiful! Everyone asked where I made it."</p>
+      </div>
+      <div class="review-card">
+        <b>Priya</b> <span class="stars-small">★★★★★</span>
+        <p>"Very easy to use. I made my wedding card in 2 minutes!"</p>
+      </div>
+    </div>
+
+    <!-- RIGHT LIVE PREVIEW -->
+    <div class="right">
+      <div class="preview-card">
+        <h3>✦ Live Preview</h3>
+        <div class="invitation-preview">
+          <p class="preview-emoji">{{ moodEmoji }}</p>
+          <h4>{{ name || 'Your Name' }}</h4>
+          <p class="preview-occasion">{{ occasion }} Invitation</p>
+          <div class="preview-stars">
+            <span *ngFor="let s of [1,2,3,4,5]" [class.filled]="s <= rating">★</span>
+          </div>
+          <p class="preview-msg">"{{ message || 'Your beautiful message will appear here...' }}"</p>
+          <p class="preview-footer">- {{ name || 'Guest' }}</p>
+        </div>
+        <div class="change-photo">
+          <b>Change Photo</b>
+          <div class="photo-row">
+            <div class="photo-box"></div>
+            <div class="photo-box"></div>
+            <div class="photo-box"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <h2>♥ Invitation World</h2>
+    <p>Your special moment, our beautiful Invitation Card</p>
+  </div>
+
+</div>

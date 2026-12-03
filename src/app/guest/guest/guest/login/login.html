@@ -1,0 +1,50 @@
+<div class="login-page">
+    <div class="login-card">
+        <div class="logo">💌 InviteCraft</div>
+        <h1>Welcome Back! 👋</h1>
+        <p class="sub">Login to continue making beautiful invitations!</p>
+
+        <div class="alert error" *ngIf="errorMsg">⚠️ {{ errorMsg }}</div>
+        <div class="alert success" *ngIf="successMsg">✅ {{ successMsg }}</div>
+
+        <form (ngSubmit)="onLogin()">
+            <label>Email *</label>
+            <input [(ngModel)]="form.email" name="email" placeholder="shravani@gmail.com" type="email" required>
+
+            <label>Password *</label>
+            <div class="pass-box">
+                <input [(ngModel)]="form.password" name="password" [type]="showPassword ? 'text' : 'password'"
+                    placeholder="Your password" required>
+                <button type="button" (click)="showPassword = !showPassword">{{ showPassword ? '🙈' : '👁️' }}</button>
+            </div>
+
+            <div class="row">
+                <label class="remember"><input type="checkbox"> Remember me</label>
+                <a (click)="forgotPassword()">Forgot Password?</a>
+            </div>
+
+            <button class="login-btn" type="submit" [disabled]="loading">
+                {{ loading ? 'Logging in... ⏳' : 'Login →' }}
+            </button>
+        </form>
+
+        <p class="reg-link">Don't have account? <a routerLink="/registration">Create Account</a></p>
+
+        <!-- DEMO ACCOUNTS - Testing sathi -->
+        <div class="demo-box">
+            <p>🧪 Test karayla:</p>
+            <button type="button" (click)="form.email='admin@gmail.com'; form.password='123456'">Admin Login Fill
+                Kara</button>
+            <button type="button" (click)="form.email='user@gmail.com'; form.password='123456'">User Login Fill
+                Kara</button>
+        </div>
+    </div>
+
+    <div class="side-img">
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80">
+        <div class="side-text">
+            <h2>Welcome Back! 💖</h2>
+            <p>Your invitations are waiting for you!</p>
+        </div>
+    </div>
+</div>

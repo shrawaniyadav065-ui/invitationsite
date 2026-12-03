@@ -1,0 +1,138 @@
+<div class="dark-admin">
+
+
+    <div class="top-nav">
+        <div class="nav-left">
+            <span class="logo">💌 InviteCraft</span>
+            <span class="admin-tag">ADMIN DARK</span>
+        </div>
+        <div class="nav-center">
+            <input placeholder="🔍 Search orders, users, designs...">
+        </div>
+        <div class="nav-right">
+            <span class="bell">🔔 <b>5</b></span>
+            <img [src]="adminImage">
+            <div><b>{{ adminName }}</b>
+                <p>Boss 👑</p>
+            </div>
+            <button (click)="logout()">🚪</button>
+        </div>
+    </div>
+
+    <div class="body-flex">
+
+
+        <div class="icon-sidebar">
+            <button class="active" title="Dashboard">📊</button>
+            <button (click)="go('/admin-designs')" title="Designs">🎨</button>
+            <button (click)="go('/admin-users')" title="Users">👥</button>
+            <button (click)="go('/admin-orders')" title="Orders">🛍️</button>
+            <button title="Feedback">💬</button>
+            <button title="Settings">⚙️</button>
+            <button class="logout-icon" (click)="logout()" title="Logout">🚪</button>
+        </div>
+
+
+        <div class="main-content">
+
+
+            <div class="welcome-row">
+                <div>
+                    <p class="date">{{ today }} ✨</p>
+                    <h1>Good Morning, {{ adminName }}! 👑</h1>
+                    <p class="sub">Your shop is doing amazing today. Let's check the magic!</p>
+                </div>
+                <div class="header-btns">
+                    <button class="btn-dark" (click)="go('/admin-designs')">+ New Design</button>
+                    <button class="btn-pink" (click)="go('/admin-orders')">View Orders →</button>
+                </div>
+            </div>
+
+
+            <div class="stats-row">
+                <div class="stat-dark" *ngFor="let s of stats">
+                    <div class="stat-top">
+                        <span class="stat-icon" [style.background]="s.color + '22'" [style.color]="s.color">{{ s.icon
+                            }}</span>
+                        <span class="live-dot">● LIVE</span>
+                    </div>
+                    <p>{{ s.label }}</p>
+                    <b>{{ s.value }}</b>
+                    <small>{{ s.sub }}</small>
+                    <div class="progress">
+                        <div class="fill" [style.width.%]="s.bar" [style.background]="s.color"></div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="middle-grid">
+
+
+                <div class="dark-card chart-card">
+                    <div class="card-head">
+                        <h3>📈 Weekly Sales</h3><span class="pill">This Week</span>
+                    </div>
+                    <p class="chart-total">Total: <b>₹12,400</b> this week 🔥</p>
+                    <div class="bars">
+                        <div class="bar-wrap" *ngFor="let d of weekData">
+                            <div class="bar" [style.height.%]="d.val" [class.highest]="d.val===100"></div>
+                            <span>{{ d.day }}</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="dark-card">
+                    <div class="card-head">
+                        <h3>⚡ Live Activity</h3><span class="green-dot">● Live</span>
+                    </div>
+                    <div class="activity" *ngFor="let a of activities">
+                        <img [src]="a.img">
+                        <div class="act-text"><b>{{ a.text }}</b>
+                            <p>{{ a.time }}</p>
+                        </div>
+                        <span class="act-price">{{ a.price }}</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="dark-card top-designs-card">
+                <div class="card-head">
+                    <h3>🏆 Top Selling Designs - Leaderboard</h3><button (click)="go('/admin-designs')">View All
+                        →</button>
+                </div>
+                <div class="leader-row" *ngFor="let t of topDesigns">
+                    <span class="rank" [class.first]="t.rank===1">#{{ t.rank }}</span>
+                    <img [src]="t.img">
+                    <div class="leader-info"><b>{{ t.name }} {{ t.trend }}</b>
+                        <p>{{ t.sales }} sales • ₹{{ t.price }}</p>
+                    </div>
+                    <div class="leader-bar">
+                        <div class="leader-fill" [style.width.%]="t.sales"></div>
+                    </div>
+                    <b class="leader-price">₹{{ t.sales * t.price }}</b>
+                </div>
+            </div>
+
+
+            <div class="quick-grid">
+                <div class="quick" (click)="go('/admin-designs')">🎨<b>Manage Designs</b>
+                    <p>Add / Delete designs</p>
+                </div>
+                <div class="quick" (click)="go('/admin-users')">👥<b>Manage Users</b>
+                    <p>Block / Unblock users</p>
+                </div>
+                <div class="quick" (click)="go('/admin-orders')">🛍️<b>Manage Orders</b>
+                    <p>Pending → Done</p>
+                </div>
+                <div class="quick">💬<b>Feedbacks</b>
+                    <p>Read user love</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

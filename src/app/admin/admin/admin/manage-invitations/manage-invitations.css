@@ -1,0 +1,526 @@
+.dark-invitations {
+    background: #150a0e;
+    min-height: 100vh;
+    color: white;
+    padding: 24px 4%;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* HEADER */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.breadcrumb {
+    color: #ff8fab;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.top-header h1 {
+    margin: 5px 0 4px;
+    font-size: 28px;
+}
+
+.sub {
+    color: #b08a93;
+    font-size: 13px;
+    margin: 0;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.header-actions input {
+    background: #2b121a;
+    border: 1px solid #3d1a24;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 25px;
+    outline: none;
+    width: 260px;
+}
+
+.header-actions input::placeholder {
+    color: #8a6a72;
+}
+
+.export-btn {
+    background: #3d1a24;
+    color: white;
+    border: 1px solid #4d2430;
+    padding: 12px 18px;
+    border-radius: 25px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* MINI STATS */
+.mini-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.mini-stats>div {
+    background: #2b121a;
+    border: 1px solid #3d1a24;
+    padding: 15px;
+    border-radius: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.mini-stats span {
+    font-size: 26px;
+}
+
+.mini-stats b {
+    font-size: 20px;
+    display: block;
+}
+
+.mini-stats p {
+    margin: 0;
+    font-size: 11px;
+    color: #b08a93;
+}
+
+/* FILTER */
+.filter-row {
+    display: flex;
+    gap: 8px;
+    margin: 18px 0;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.filter-row button {
+    background: #2b121a;
+    color: #d9c2c8;
+    border: 1px solid #3d1a24;
+    padding: 9px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.filter-row button.active {
+    background: linear-gradient(135deg, #7a1020, #ff5a7a);
+    color: white;
+    border-color: transparent;
+}
+
+.result {
+    margin-left: auto;
+    color: #b08a93;
+    font-size: 12px;
+}
+
+/* LIST */
+.invite-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.invite-card {
+    background: #2b121a;
+    border: 1px solid #3d1a24;
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    gap: 16px;
+    transition: 0.3s;
+}
+
+.invite-card:hover {
+    border-color: #ff5a7a;
+    box-shadow: 0 15px 30px rgba(255, 90, 122, 0.12);
+}
+
+.img-box {
+    position: relative;
+    width: 150px;
+    flex-shrink: 0;
+    height: 150px;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cat-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: white;
+    color: #2b121a;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 4px 9px;
+    border-radius: 20px;
+}
+
+.priority {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #f59e0b;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 20px;
+}
+
+.priority.high {
+    color: #ff5a7a;
+}
+
+.invite-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.info-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.info-top b {
+    font-size: 16px;
+}
+
+.status {
+    font-size: 11px;
+    font-weight: 900;
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.status.pending {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+}
+
+.status.approved {
+    background: rgba(96, 165, 250, 0.15);
+    color: #60a5fa;
+}
+
+.status.sent {
+    background: rgba(52, 211, 153, 0.15);
+    color: #34d399;
+}
+
+.status.rejected {
+    background: rgba(248, 113, 113, 0.15);
+    color: #f87171;
+}
+
+.invite-id {
+    color: #b08a93;
+    font-size: 11px;
+    margin: 3px 0 10px;
+}
+
+.customer-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #d9c2c8;
+}
+
+.customer-row img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.dot {
+    color: #4d2430;
+}
+
+.message {
+    background: #1a0d11;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    color: #d9c2c8;
+    margin: 10px 0;
+}
+
+/* TRACKER */
+.tracker {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.step {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.step span {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #3d1a24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.step.done span {
+    background: #34d399;
+    color: #06110b;
+}
+
+.step p {
+    margin: 0;
+    font-size: 11px;
+    color: #b08a93;
+}
+
+.step.done p {
+    color: white;
+    font-weight: 700;
+}
+
+.line {
+    flex: 1;
+    max-width: 40px;
+    height: 3px;
+    background: #3d1a24;
+    border-radius: 10px;
+}
+
+.line.done {
+    background: #34d399;
+}
+
+/* ACTIONS */
+.invite-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 130px;
+}
+
+.invite-actions button {
+    border: none;
+    padding: 10px;
+    border-radius: 11px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.view {
+    background: #3d1a24;
+    color: white;
+}
+
+.approve {
+    background: #16a34a;
+    color: white;
+}
+
+.send {
+    background: linear-gradient(135deg, #7a1020, #ff5a7a);
+    color: white;
+}
+
+.reject {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.del {
+    background: #3d1a24;
+    color: #f87171;
+}
+
+/* EMPTY */
+.empty {
+    text-align: center;
+    padding: 40px;
+    color: #b08a93;
+}
+
+.empty span {
+    font-size: 50px;
+}
+
+.empty h3 {
+    color: white;
+}
+
+/* MODAL */
+.modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 15px;
+}
+
+.modal {
+    background: #2b121a;
+    border: 1px solid #4d2430;
+    padding: 22px;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 470px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: #3d1a24;
+    color: white;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.modal-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.modal-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 14px;
+}
+
+.modal-head h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.modal-head p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #b08a93;
+}
+
+.modal-customer {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: #1a0d11;
+    padding: 12px;
+    border-radius: 14px;
+    margin-top: 14px;
+}
+
+.modal-customer img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.modal-customer b {
+    font-size: 13px;
+}
+
+.modal-customer p {
+    margin: 2px 0 0;
+    font-size: 11px;
+    color: #b08a93;
+}
+
+.modal-msg {
+    background: #1a0d11;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    color: #d9c2c8;
+}
+
+.modal-btns {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.modal-btns button {
+    flex: 1;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+@media (max-width: 800px) {
+    .invite-card {
+        flex-direction: column;
+    }
+
+    .img-box {
+        width: 100%;
+        height: 180px;
+    }
+
+    .invite-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .invite-actions button {
+        flex: 1;
+    }
+
+    .mini-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+}

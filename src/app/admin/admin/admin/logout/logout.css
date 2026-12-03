@@ -1,0 +1,373 @@
+.logout-game {
+    background: #150a0e;
+    min-height: 100vh;
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.logout-card {
+    background: #2b121a;
+    border: 1px solid #3d1a24;
+    padding: 28px 24px;
+    border-radius: 28px;
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.top-emoji {
+    font-size: 60px;
+    animation: wave 1.5s infinite;
+    display: inline-block;
+}
+
+@keyframes wave {
+
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+
+    25% {
+        transform: rotate(20deg);
+    }
+
+    75% {
+        transform: rotate(-20deg);
+    }
+}
+
+.logout-card h1 {
+    margin: 8px 0 6px;
+    font-size: 28px;
+}
+
+.message {
+    color: #ff8fab;
+    font-weight: 700;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+/* SCORE */
+.score-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.score-board>div {
+    background: #1a0d11;
+    padding: 12px 5px;
+    border-radius: 14px;
+}
+
+.score-board span {
+    font-size: 22px;
+    display: block;
+}
+
+.score-board b {
+    font-size: 14px;
+    display: block;
+    margin: 4px 0 2px;
+}
+
+.score-board p {
+    margin: 0;
+    font-size: 10px;
+    color: #b08a93;
+}
+
+.heart-progress {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.heart-progress span {
+    transition: 0.3s;
+}
+
+.heart-progress span.filled {
+    transform: scale(1.2);
+    animation: pop 0.3s;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(0.5);
+    }
+
+    100% {
+        transform: scale(1.2);
+    }
+}
+
+/* GAME AREA */
+.game-area {
+    background: #1a0d11;
+    border: 2px dashed #ff5a7a;
+    border-radius: 18px;
+    padding: 14px;
+    margin: 14px 0;
+}
+
+.game-title {
+    margin: 0 0 10px;
+    font-size: 12px;
+    color: #ff8fab;
+    font-weight: 800;
+}
+
+.hearts-zone {
+    position: relative;
+    height: 180px;
+    background: linear-gradient(180deg, #2b121a, #1a0d11);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.float-heart {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #4d2430;
+    border-radius: 50%;
+    font-size: 26px;
+    cursor: pointer;
+    animation: float 2s ease-in-out infinite;
+    transition: 0.2s;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.float-heart:hover {
+    transform: scale(1.2);
+    background: rgba(255, 90, 122, 0.3);
+}
+
+.float-heart.caught {
+    opacity: 0.3;
+    pointer-events: none;
+    transform: scale(0.8);
+}
+
+.float-heart.bomb:hover {
+    background: rgba(220, 38, 38, 0.4);
+}
+
+.respawn {
+    background: #3d1a24;
+    color: white;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* MOOD */
+.mood-box {
+    background: #1a0d11;
+    padding: 14px;
+    border-radius: 16px;
+    margin: 14px 0;
+}
+
+.mood-box>p {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.moods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.moods button {
+    background: #2b121a;
+    border: 2px solid #3d1a24;
+    color: white;
+    padding: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+}
+
+.moods button.selected {
+    border-color: #ff5a7a;
+    background: #3d1a24;
+    transform: scale(1.03);
+}
+
+.moods span {
+    font-size: 22px;
+}
+
+.moods b {
+    font-size: 11px;
+}
+
+.moods small {
+    font-size: 10px;
+    color: #b08a93;
+}
+
+/* BUTTONS */
+.btns {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.play-btn {
+    background: linear-gradient(135deg, #f59e0b, #ff5a7a);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 14px;
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.logout-btn {
+    background: #3d1a24;
+    color: #b08a93;
+    border: none;
+    padding: 14px;
+    border-radius: 14px;
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.logout-btn.unlocked {
+    background: linear-gradient(135deg, #7a1020, #ff5a7a);
+    color: white;
+    box-shadow: 0 10px 25px rgba(255, 90, 122, 0.4);
+}
+
+.stay-btn {
+    background: #34d399;
+    color: #06110b;
+    border: none;
+    padding: 13px;
+    border-radius: 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.cancel {
+    background: transparent;
+    color: #b08a93;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.fun-text {
+    font-size: 11px;
+    color: #b08a93;
+    margin: 12px 0 0;
+}
+
+/* BYE SCREEN */
+.bye-screen {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.bye-card {
+    background: #2b121a;
+    border: 1px solid #3d1a24;
+    padding: 40px 30px;
+    border-radius: 28px;
+    text-align: center;
+    max-width: 420px;
+    width: 100%;
+}
+
+.big-emoji {
+    font-size: 70px;
+    display: block;
+    animation: wave 1s infinite;
+}
+
+.bye-card h1 {
+    font-size: 24px;
+    margin: 12px 0 6px;
+}
+
+.bye-card p {
+    color: #b08a93;
+    font-size: 13px;
+    margin: 0;
+}
+
+.loading-bar {
+    height: 8px;
+    background: #3d1a24;
+    border-radius: 10px;
+    margin: 20px 0 10px;
+    overflow: hidden;
+}
+
+.loading-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #7a1020, #ff5a7a);
+    animation: load 2s forwards;
+}
+
+@keyframes load {
+    to {
+        width: 100%;
+    }
+}
+
+.redirect {
+    font-size: 11px !important;
+}

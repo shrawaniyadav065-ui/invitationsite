@@ -1,0 +1,54 @@
+<nav class="navbar navbar-expand-lg custom-nav">
+  <div class="container-fluid nav-wrap">
+
+    <!-- LOGO -->
+    <a class="navbar-brand logo" routerLink="/user">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">Invitation <b>Designer</b></span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto nav-links">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active"
+            [routerLinkActiveOptions]="{exact: true}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about-us" routerLinkActive="active">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/view-templates" routerLinkActive="active">View Templates</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/invitation-categories" routerLinkActive="active">Categories</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/search-templates" routerLinkActive="active">Search</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/template-details" routerLinkActive="active">Template Details</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contact-us" routerLinkActive="active">Contact Us</a>
+        </li>
+      </ul>
+
+      
+      <div class="nav-actions">
+        <a class="login-btn" routerLink="/login">Login</a>
+        <a class="register-btn" routerLink="/registration">Register Free →</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid main-content">
+  <router-outlet></router-outlet>
+</div>
+
+<app-footer></app-footer>
